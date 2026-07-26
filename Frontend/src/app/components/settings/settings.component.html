@@ -1,0 +1,66 @@
+<div class="st-container">
+      <div class="st-header"><h1>⚙️ Settings</h1><p class="text-muted">Customize your app experience</p></div>
+
+      <!-- Notifications -->
+      <div class="glass-card st-section">
+        <h3><span class="material-icons">notifications</span> Notifications</h3>
+        <div class="st-toggle-list">
+          <div class="st-toggle-item" *ngFor="let n of notifications">
+            <div><span class="st-toggle-label">{{ n.label }}</span><span class="st-toggle-desc">{{ n.desc }}</span></div>
+            <label class="toggle-switch"><input type="checkbox" [(ngModel)]="n.enabled"><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Units -->
+      <div class="glass-card st-section">
+        <h3><span class="material-icons">straighten</span> Units</h3>
+        <div class="st-unit-options">
+          <button [class.active]="units === 'metric'" (click)="setUnits('metric')" class="st-unit-btn">Metric (kg, cm)</button>
+          <button [class.active]="units === 'imperial'" (click)="setUnits('imperial')" class="st-unit-btn">Imperial (lbs, ft)</button>
+        </div>
+      </div>
+
+      <!-- Theme -->
+      <div class="glass-card st-section">
+        <h3><span class="material-icons">palette</span> Theme & Appearance</h3>
+        <div class="st-theme-grid">
+          <div class="st-color-option" *ngFor="let c of accentColors" [style.background]="c.color" [class.active]="selectedAccent === c.name" (click)="setAccent(c)"></div>
+        </div>
+        <p class="text-muted text-sm" style="margin-top:0.5rem;">Select accent color</p>
+      </div>
+
+      <!-- Integrations -->
+      <div class="glass-card st-section">
+        <h3><span class="material-icons">watch</span> Wearable Integrations</h3>
+        <div class="st-integrations">
+          <div *ngFor="let dev of devices" class="st-device" [class.connected]="dev.connected">
+            <div class="st-dev-info"><span class="st-dev-name">{{ dev.name }}</span><span class="st-dev-status">{{ dev.connected ? 'Connected' : 'Not Connected' }}</span></div>
+            <button class="btn btn-secondary btn-xs" (click)="dev.connected = !dev.connected">{{ dev.connected ? 'Disconnect' : 'Connect' }}</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Privacy -->
+      <div class="glass-card st-section">
+        <h3><span class="material-icons">shield</span> Privacy & Data</h3>
+        <div class="st-toggle-list">
+          <div class="st-toggle-item">
+            <div><span class="st-toggle-label">Data Sharing</span><span class="st-toggle-desc">Share anonymized data to improve AI recommendations</span></div>
+            <label class="toggle-switch"><input type="checkbox" [(ngModel)]="dataSharing"><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+        <button class="btn btn-danger" style="margin-top:1rem;" (click)="clearData()"><span class="material-icons">delete_forever</span> Clear All Data</button>
+      </div>
+
+      <!-- App Info -->
+      <div class="glass-card st-section">
+        <h3><span class="material-icons">info</span> App Info</h3>
+        <div class="st-info-grid">
+          <div><span class="text-muted">Version</span><strong>2.0.0</strong></div>
+          <div><span class="text-muted">Build</span><strong>2026.07.16</strong></div>
+          <div><span class="text-muted">Framework</span><strong>Angular 21</strong></div>
+          <div><span class="text-muted">AI Agents</span><strong>2 Active</strong></div>
+        </div>
+      </div>
+    </div>

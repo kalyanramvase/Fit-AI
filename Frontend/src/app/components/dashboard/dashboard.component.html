@@ -1,0 +1,197 @@
+<div class="dash-container">
+      <!-- Welcome Hero -->
+      <div class="dash-hero glass-card animate-fade-in-up">
+        <div class="hero-left">
+          <div class="hero-greeting">
+            <h1>Welcome back, <span class="text-primary">{{ profile?.name }}</span></h1>
+            <div class="hero-badges">
+              <span class="sport-badge" *ngIf="profile?.sport">
+                <span class="material-icons">{{ profile?.sportIcon }}</span>
+                {{ profile?.sport }}
+              </span>
+              <span class="fitness-badge">
+                <span class="material-icons">speed</span>
+                Fitness Level: {{ profile?.fitnessLevel }}/100
+              </span>
+            </div>
+          </div>
+          <p class="hero-subtitle">Here's your training summary for today. Let's keep the momentum going!</p>
+          <div class="hero-quick-actions">
+            <a routerLink="/workouts" class="btn btn-primary quick-btn"><span class="material-icons">fitness_center</span> Start Workout</a>
+            <a routerLink="/meals" class="btn btn-secondary quick-btn"><span class="material-icons">restaurant</span> View Meals</a>
+            <a routerLink="/ai-coach" class="btn btn-secondary quick-btn"><span class="material-icons">smart_toy</span> AI Coach</a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="fitness-ring">
+            <svg viewBox="0 0 120 120" class="ring-svg">
+              <circle cx="60" cy="60" r="52" class="ring-bg"/>
+              <circle cx="60" cy="60" r="52" class="ring-fill"
+                      [style.stroke-dashoffset]="326 - (326 * (profile?.fitnessLevel || 0) / 100)"/>
+            </svg>
+            <div class="ring-label">
+              <span class="ring-value">{{ profile?.fitnessLevel }}</span>
+              <span class="ring-text">Fitness</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="dash-stats-grid">
+        <div class="stat-card glass-card animate-fade-in-up delay-100" *ngFor="let stat of todayStats">
+          <div class="stat-icon-box" [style.background]="stat.bgColor">
+            <span class="material-icons">{{ stat.icon }}</span>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">{{ stat.label }}</span>
+            <span class="stat-value-num">{{ stat.value }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Grid: Workout + Meals + Water -->
+      <div class="dash-main-grid">
+        <!-- Today's Workout -->
+        <div class="glass-card animate-fade-in-up delay-200">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="material-icons card-icon text-primary">fitness_center</span>
+              <div>
+                <h3>Today's Workout</h3>
+                <p class="text-muted text-sm">{{ todayPlan?.focusArea || 'Not generated' }} Focus</p>
+              </div>
+            </div>
+            <a routerLink="/workouts" class="card-link">View All →</a>
+          </div>
+          <div class="workout-preview" *ngIf="todayPlan">
+            <div class="workout-preview-item" *ngFor="let ex of todayPlan.exercises.slice(0, 4); let i = index">
+              <div class="wp-left">
+                <span class="wp-num">{{ i + 1 }}</span>
+                <div>
+                  <span class="wp-name">{{ ex.name }}</span>
+                  <span class="wp-detail">{{ ex.sets }} × {{ ex.reps }} reps</span>
+                </div>
+              </div>
+              <span class="material-icons wp-status" [class.done]="ex.completed">
+                {{ ex.completed ? 'check_circle' : 'radio_button_unchecked' }}
+              </span>
+            </div>
+            <div class="workout-progress-bar">
+              <div class="wpb-fill" [style.width.%]="workoutProgress"></div>
+            </div>
+            <span class="text-sm text-muted">{{ completedExercises }}/{{ todayPlan.exercises.length }} exercises completed</span>
+          </div>
+          <div class="empty-state" *ngIf="!todayPlan">
+            <span class="material-icons">auto_awesome</span>
+            <p>No workout plan yet. Generate one from the Workouts page.</p>
+          </div>
+        </div>
+
+        <!-- Today's Meals -->
+        <div class="glass-card animate-fade-in-up delay-300">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="material-icons card-icon" style="color: var(--accent-color)">restaurant</span>
+              <div>
+                <h3>Today's Meals</h3>
+                <p class="text-muted text-sm">{{ mealPlan?.totalCalories || 0 }} kcal planned</p>
+              </div>
+            </div>
+            <a routerLink="/meals" class="card-link">View All →</a>
+          </div>
+          <div *ngIf="mealPlan" class="meal-preview">
+            <div class="meal-preview-row" *ngFor="let meal of mealSummary">
+              <span class="meal-type-label">{{ meal.type }}</span>
+              <span class="meal-name-label">{{ meal.name }}</span>
+              <span class="meal-cal-label">{{ meal.cal }} kcal</span>
+            </div>
+            <div class="macro-mini-bars">
+              <div class="mmb">
+                <span class="mmb-label">Protein</span>
+                <div class="mmb-track"><div class="mmb-fill" style="background: var(--chart-blue); width: 75%"></div></div>
+                <span class="mmb-val">{{ mealPlan.totalProtein }}g</span>
+              </div>
+              <div class="mmb">
+                <span class="mmb-label">Carbs</span>
+                <div class="mmb-track"><div class="mmb-fill" style="background: var(--accent-color); width: 65%"></div></div>
+                <span class="mmb-val">{{ mealPlan.totalCarbs }}g</span>
+              </div>
+              <div class="mmb">
+                <span class="mmb-label">Fat</span>
+                <div class="mmb-track"><div class="mmb-fill" style="background: var(--chart-pink); width: 55%"></div></div>
+                <span class="mmb-val">{{ mealPlan.totalFat }}g</span>
+              </div>
+            </div>
+          </div>
+          <div class="empty-state" *ngIf="!mealPlan">
+            <span class="material-icons">restaurant</span>
+            <p>No meal plan yet. Generate one from Meal Planner.</p>
+          </div>
+        </div>
+
+        <!-- Water Tracker -->
+        <div class="glass-card animate-fade-in-up delay-400 water-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="material-icons card-icon" style="color: #60a5fa">water_drop</span>
+              <h3>Water Intake</h3>
+            </div>
+          </div>
+          <div class="water-visual">
+            <div class="water-glass">
+              <div class="water-fill" [style.height.%]="waterPercent"></div>
+              <div class="water-bubbles" *ngIf="waterPercent > 10">
+                <span class="bubble b1"></span>
+                <span class="bubble b2"></span>
+                <span class="bubble b3"></span>
+              </div>
+            </div>
+            <div class="water-info">
+              <span class="water-current">{{ waterLog.glasses }}</span>
+              <span class="water-separator">/</span>
+              <span class="water-target">{{ waterLog.target }}</span>
+              <span class="water-unit">glasses</span>
+            </div>
+          </div>
+          <div class="water-controls">
+            <button class="btn btn-secondary water-btn" (click)="removeWater()">
+              <span class="material-icons">remove</span>
+            </button>
+            <button class="btn btn-primary water-btn" (click)="addWater()">
+              <span class="material-icons">add</span>
+            </button>
+          </div>
+          <span class="text-xs text-muted text-center" style="display:block; margin-top:0.5rem">{{ waterMl }}ml / {{ waterLog.target * 250 }}ml</span>
+        </div>
+      </div>
+
+      <!-- Growth Graph + Weekly Ring -->
+      <div class="dash-charts-grid">
+        <div class="glass-card animate-fade-in-up delay-400">
+          <h3 class="mb-4">Performance Growth</h3>
+          <div style="height: 280px;">
+            <canvas baseChart [data]="growthChartData" [options]="chartOptions" type="line"></canvas>
+          </div>
+        </div>
+        <div class="glass-card animate-fade-in-up delay-400">
+          <h3 class="mb-4">Weekly Consistency</h3>
+          <div class="consistency-ring-container">
+            <svg viewBox="0 0 120 120" class="ring-svg ring-large">
+              <circle cx="60" cy="60" r="52" class="ring-bg"/>
+              <circle cx="60" cy="60" r="52" class="ring-fill ring-consistency"
+                      [style.stroke-dashoffset]="326 - (326 * weeklyConsistency / 100)"/>
+            </svg>
+            <div class="ring-label">
+              <span class="ring-value consistency-val">{{ weeklyConsistency }}%</span>
+              <span class="ring-text">Weekly</span>
+            </div>
+          </div>
+          <div class="consistency-legend">
+            <div class="legend-item"><span class="dot" style="background:var(--primary-color)"></span> Workouts Completed</div>
+            <div class="legend-item"><span class="dot" style="background:var(--accent-color)"></span> Meals On Track</div>
+            <div class="legend-item"><span class="dot" style="background:#60a5fa"></span> Water Goal Met</div>
+          </div>
+        </div>
+      </div>
+    </div>

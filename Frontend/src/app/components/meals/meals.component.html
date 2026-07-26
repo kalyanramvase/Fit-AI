@@ -1,0 +1,362 @@
+<div class="mp-container">
+  <div class="mp-header">
+    <div>
+      <h1>🥗 Meal Planner <span class="text-muted text-sm font-normal">— Dietician Agent</span></h1>
+      <p class="text-muted">Personalized diet plans, macro tracking, and nutrition analysis</p>
+    </div>
+    <div class="mp-header-actions">
+      <button class="btn btn-secondary" (click)="toggleViewMode()">
+        <span class="material-icons">{{ showResult ? 'edit' : 'assessment' }}</span>
+        {{ showResult ? 'Edit Inputs' : 'View Results' }}
+      </button>
+      <button class="btn btn-secondary" (click)="generateRecoveryPlan()" [disabled]="isLoading">
+        <span class="material-icons">healing</span> Recovery Diet
+      </button>
+      <button class="btn btn-primary" (click)="generatePlan()" [disabled]="isLoading">
+        <span class="material-icons">auto_awesome</span> {{ isLoading ? 'Generating...' : 'Generate Plan' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Success Banner -->
+  <div class="ha-success glass-card" *ngIf="showSuccess">
+    <span class="material-icons">check_circle</span>
+    <div>
+      <strong>Diet plan generated successfully!</strong>
+      <p>AI Dietician has constructed your daily nutrition strategy and schedule.</p>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="mp-loading glass-card" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <h3>Dietician Agent Preparing Your Meals...</h3>
+    <p class="text-muted">Calculating optimal macros based on your sport, biometrics, and dietary profile.</p>
+  </div>
+
+  <!-- INPUTS MODE -->
+  <div *ngIf="!showResult && !isLoading" class="ha-input-mode">
+    
+    <!-- 1. Automatic Onboarding profile preview -->
+    <div class="glass-card biometric-preview-card animate-fade-in-up">
+      <h3>1. Automatically Used Onboarding Profile Vitals</h3>
+      <p class="text-muted text-sm mb-4">SportFit AI syncs these biometrics directly from your profile settings.</p>
+      <div class="bio-grid" *ngIf="profile">
+        <div class="bio-item"><span>Age</span><strong>{{ profile.age }} yrs</strong></div>
+        <div class="bio-item"><span>Gender</span><strong style="text-transform: capitalize;">{{ profile.gender }}</strong></div>
+        <div class="bio-item"><span>Height</span><strong>{{ profile.height }} cm</strong></div>
+        <div class="bio-item"><span>Weight</span><strong>{{ profile.weight }} kg</strong></div>
+        <div class="bio-item"><span>Body Fat</span><strong>{{ profile.bodyFatPercent }}%</strong></div>
+        <div class="bio-item"><span>Fitness Level</span><strong>{{ profile.fitnessLevel }}/100</strong></div>
+        <div class="bio-item"><span>Sport Target</span><strong>{{ profile.sport }}</strong></div>
+        <div class="bio-item"><span>Primary Goals</span><strong>{{ profile.goals.join(', ') }}</strong></div>
+        <div class="bio-item"><span>Active Injuries</span><strong [style.color]="profile.injuries.length > 0 ? '#f87171' : 'var(--accent-color)'">{{ profile.injuries.length > 0 ? profile.injuries.length + ' active' : 'None' }}</strong></div>
+      </div>
+    </div>
+
+    <!-- 2. Additional Meal Plan Inputs -->
+    <div class="ha-grid">
+      <!-- Food Preference -->
+      <div class="ha-metric-card glass-card animate-fade-in-up delay-100">
+        <div class="hmc-header">
+          <span class="material-icons hmc-icon" style="color:var(--accent-color)">restaurant</span>
+          <h3>Food Preference</h3>
+        </div>
+        <p class="text-muted hmc-desc">Choose your general dietary category.</p>
+        <div class="preference-options">
+          <button class="preference-btn" [class.selected]="foodPreference === 'Vegetarian'" (click)="foodPreference = 'Vegetarian'">
+            <span class="material-icons">spa</span> Vegetarian
+          </button>
+          <button class="preference-btn" [class.selected]="foodPreference === 'Non-Vegetarian'" (click)="foodPreference = 'Non-Vegetarian'">
+            <span class="material-icons">kebab_dining</span> Non-Vegetarian
+          </button>
+          <button class="preference-btn" [class.selected]="foodPreference === 'Vegan'" (click)="foodPreference = 'Vegan'">
+            <span class="material-icons">eco</span> Vegan
+          </button>
+        </div>
+      </div>
+
+      <!-- Meals per Day -->
+      <div class="ha-metric-card glass-card animate-fade-in-up delay-200">
+        <div class="hmc-header">
+          <span class="material-icons hmc-icon" style="color:var(--primary-color)">table_rows</span>
+          <h3>Meals Per Day</h3>
+        </div>
+        <p class="text-muted hmc-desc">How many times per day do you prefer to eat?</p>
+        <div class="meals-count-options">
+          <button class="meals-count-btn" [class.selected]="mealsPerDay === 3" (click)="mealsPerDay = 3">3 Meals</button>
+          <button class="meals-count-btn" [class.selected]="mealsPerDay === 4" (click)="mealsPerDay = 4">4 Meals</button>
+          <button class="meals-count-btn" [class.selected]="mealsPerDay === 5" (click)="mealsPerDay = 5">5 Meals</button>
+          <button class="meals-count-btn" [class.selected]="mealsPerDay === 6" (click)="mealsPerDay = 6">6 Meals</button>
+        </div>
+      </div>
+
+      <!-- Cooking Time -->
+      <div class="ha-metric-card glass-card animate-fade-in-up delay-100">
+        <div class="hmc-header">
+          <span class="material-icons hmc-icon" style="color:#fbbf24">timer</span>
+          <h3>Cooking Time Limit</h3>
+        </div>
+        <p class="text-muted hmc-desc">Average time limit for food preparation.</p>
+        <select class="form-input" [(ngModel)]="cookingTime">
+          <option value="Quick (15–30 minutes)">Quick (15–30 minutes)</option>
+          <option value="Moderate (30–60 minutes)">Moderate (30–60 minutes)</option>
+          <option value="Flexible (60+ minutes)">Flexible (60+ minutes)</option>
+        </select>
+      </div>
+
+      <!-- Budget -->
+      <div class="ha-metric-card glass-card animate-fade-in-up delay-200">
+        <div class="hmc-header">
+          <span class="material-icons hmc-icon" style="color:#60a5fa">payments</span>
+          <h3>Meal Budget</h3>
+        </div>
+        <p class="text-muted hmc-desc">Target daily budget for grocery and items.</p>
+        <div class="preference-options">
+          <button class="preference-btn" [class.selected]="budget === 'Low'" (click)="budget = 'Low'">Low</button>
+          <button class="preference-btn" [class.selected]="budget === 'Moderate'" (click)="budget = 'Moderate'">Moderate</button>
+          <button class="preference-btn" [class.selected]="budget === 'High'" (click)="budget = 'High'">High</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Allergies & Restrictions (Full Width Grid) -->
+    <div class="ha-grid" style="margin-top: 1rem;">
+      <!-- Allergies -->
+      <div class="ha-metric-card glass-card">
+        <h3>Allergies (Select all that apply)</h3>
+        <p class="text-muted text-xs mb-3">AI dietitian will filter out matching ingredients.</p>
+        <div class="checkbox-options-grid">
+          <button *ngFor="let allergy of availableAllergies"
+                  class="checkbox-chip"
+                  [class.selected]="isAllergySelected(allergy)"
+                  (click)="toggleAllergy(allergy)">
+            <span class="material-icons">{{ isAllergySelected(allergy) ? 'check_box' : 'check_box_outline_blank' }}</span>
+            {{ allergy }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Dietary Restrictions -->
+      <div class="ha-metric-card glass-card">
+        <h3>Dietary Restrictions</h3>
+        <p class="text-muted text-xs mb-3">Capture your nutritional lifestyle target.</p>
+        <div class="checkbox-options-grid">
+          <button *ngFor="let restriction of availableRestrictions"
+                  class="checkbox-chip"
+                  [class.selected]="isRestrictionSelected(restriction)"
+                  (click)="toggleRestriction(restriction)">
+            <span class="material-icons">{{ isRestrictionSelected(restriction) ? 'check_box' : 'check_box_outline_blank' }}</span>
+            {{ restriction }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS ANALYSIS & DIET PLAN VIEW -->
+  <div *ngIf="showResult && !isLoading" class="ha-result-mode">
+    <div class="mp-tabs">
+      <button *ngFor="let tab of tabs" class="mp-tab" [class.active]="activeTab === tab.id" (click)="activeTab = tab.id">
+        <span class="material-icons">{{ tab.icon }}</span> {{ tab.label }}
+      </button>
+    </div>
+
+    <!-- Tab: Daily Meal Plan -->
+    <div *ngIf="activeTab === 'plan'">
+      <div *ngIf="mealPlan" class="mp-plan">
+        
+        <!-- 1. Daily Nutrition Summary -->
+        <h3 class="mb-3">1. Daily Nutrition Summary</h3>
+        <div class="mp-plan-summary glass-card animate-fade-in-up">
+          <div class="mps-item"><span class="mps-val">{{ mealPlan.totalCalories }}</span><span class="mps-label">Total kcal</span></div>
+          <div class="mps-item"><span class="mps-val" style="color:var(--chart-blue)">{{ mealPlan.totalProtein }}g</span><span class="mps-label">Protein</span></div>
+          <div class="mps-item"><span class="mps-val" style="color:var(--accent-color)">{{ mealPlan.totalCarbs }}g</span><span class="mps-label">Carbs</span></div>
+          <div class="mps-item"><span class="mps-val" style="color:var(--chart-pink)">{{ mealPlan.totalFat }}g</span><span class="mps-label">Fat</span></div>
+          <div class="mps-item"><span class="mps-val" style="color:#a78bfa">{{ mealPlan.totalFiber }}g</span><span class="mps-label">Fiber</span></div>
+          <div class="mps-item"><span class="mps-val" style="color:#60a5fa">{{ mealPlan.dailyWater }} L</span><span class="mps-label">Recommended Water</span></div>
+        </div>
+
+        <div *ngIf="mealPlan.isRecoveryPlan" class="recovery-badge">
+          <span class="material-icons">healing</span> Recovery Diet Plan — Anti-inflammatory & nutrient-dense meals
+        </div>
+
+        <!-- 6. AI Dietitian Summary -->
+        <div class="glass-card ha-summary-card animate-fade-in-up" style="margin-bottom: 1.5rem;">
+          <div class="ha-summary-header">
+            <span class="material-icons ai-summary-icon">smart_toy</span>
+            <h3>6. AI Dietitian Summary</h3>
+          </div>
+          <p class="ai-summary-text">{{ mealPlan.aiSummary }}</p>
+        </div>
+
+        <!-- 2. Daily Meal Schedule -->
+        <h3 class="mb-3">2. Daily Meal Schedule</h3>
+        <div *ngFor="let section of mealSections" class="meal-section-group glass-card animate-fade-in-up">
+          <h4 class="meal-section-title">
+            <span class="material-icons">{{ section.icon }}</span> {{ section.label }}
+          </h4>
+          <div *ngFor="let item of section.items" class="meal-result-detail">
+            <div class="mrd-header">
+              <div>
+                <h5>{{ item.name }}</h5>
+                <span class="mrd-portion">Portion Size: <strong>{{ item.portion }}</strong></span>
+              </div>
+              <div class="mrd-macros">
+                <span class="mrd-cal">{{ item.calories }} kcal</span>
+                <span class="mrd-macro-pill" style="color:var(--chart-blue)">P: {{ item.protein }}g</span>
+                <span class="mrd-macro-pill" style="color:var(--accent-color)">C: {{ item.carbs }}g</span>
+                <span class="mrd-macro-pill" style="color:var(--chart-pink)">F: {{ item.fat }}g</span>
+                <span class="mrd-macro-pill" style="color:#a78bfa">Fi: {{ item.fiber }}g</span>
+              </div>
+            </div>
+            <!-- Meal description & preparation instructions -->
+            <div class="mrd-instructions" *ngIf="item.instructions">
+              <strong>Instructions / Description:</strong>
+              <p>{{ item.instructions }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Meal Plan Information -->
+        <h3 class="mb-3" style="margin-top: 1.5rem;">3. Meal Plan Information</h3>
+        <div class="glass-card info-summary-card">
+          <div class="info-summary-grid">
+            <div><span>Generated On</span><strong>{{ mealPlan.date }}</strong></div>
+            <div><span>Sport Focus</span><strong>{{ mealPlan.sport }}</strong></div>
+            <div><span>Fitness Goal</span><strong>{{ mealPlan.goal }}</strong></div>
+            <div><span>Food Preference</span><strong>{{ mealPlan.foodPreference }}</strong></div>
+            <div><span>Meals Per Day</span><strong>{{ mealPlan.mealsPerDay }} meals</strong></div>
+            <div><span>Cooking Time Limit</span><strong>{{ mealPlan.cookingTime }}</strong></div>
+            <div><span>Budget Target</span><strong>{{ mealPlan.budget }}</strong></div>
+          </div>
+        </div>
+
+        <!-- 4. Dietitian Insights & 5. Hydration Recommendation -->
+        <div class="ha-grid" style="margin-top: 1.5rem;">
+          <!-- 4. Dietitian Insights -->
+          <div class="glass-card ha-metric-card">
+            <h3 class="insights-title strengths-color"><span class="material-icons">psychology</span> 4. Dietitian Insights</h3>
+            <p class="insight-detail-text" style="line-height:1.6; margin-top: 0.5rem; font-size:0.88rem; color:var(--text-muted);">
+              {{ mealPlan.dietitianInsights }}
+            </p>
+          </div>
+
+          <!-- 5. Hydration Recommendation -->
+          <div class="glass-card ha-metric-card">
+            <h3 class="insights-title recs-color"><span class="material-icons">water_drop</span> 5. Hydration Recommendation</h3>
+            <div style="margin-top: 0.75rem;">
+              <div class="hydration-value-box">
+                <span class="hvb-val">{{ mealPlan.dailyWater }} Litres</span>
+                <span class="hvb-desc">Recommended Daily Intake</span>
+              </div>
+              <div class="hydration-guidance" style="font-size:0.82rem; color:var(--text-muted); line-height:1.5; margin-top:0.75rem;">
+                <strong>Guidance before, during, and after training:</strong>
+                <p>{{ mealPlan.hydrationGuidance }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="mp-empty glass-card" *ngIf="!mealPlan">
+        <span class="material-icons">restaurant</span>
+        <h3>No Meal Plan Generated</h3>
+        <p class="text-muted">Fill out the inputs and click "Generate Plan" to construct your personalized schedule.</p>
+      </div>
+    </div>
+
+    <!-- Tab: Macros -->
+    <div *ngIf="activeTab === 'macros'" class="mp-macros">
+      <div class="mp-macros-grid">
+        <div class="glass-card">
+          <h3 class="mb-4">Macro Distribution</h3>
+          <div style="max-width: 280px; margin: 0 auto;">
+            <canvas baseChart [data]="doughnutData" type="doughnut"></canvas>
+          </div>
+        </div>
+        <div class="glass-card" *ngIf="nutritionAnalysis">
+          <h3 class="mb-4">Nutrition Analysis</h3>
+          <div class="na-score">
+            <span class="na-score-val">{{ nutritionAnalysis.adherenceScore }}</span>
+            <span class="na-score-label">Adherence Score</span>
+          </div>
+          <p class="na-feedback">{{ nutritionAnalysis.feedback }}</p>
+          <div class="na-bars">
+            <div class="na-bar" *ngFor="let bar of nutritionBars">
+              <div class="na-bar-header">
+                <span>{{ bar.label }}</span>
+                <span>{{ bar.actual }}{{ bar.unit }} / {{ bar.target }}{{ bar.unit }}</span>
+              </div>
+              <div class="na-bar-track"><div class="na-bar-fill" [style.width.%]="bar.percent" [style.background]="bar.color"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Grocery List -->
+    <div *ngIf="activeTab === 'grocery'" class="mp-grocery glass-card">
+      <h2>🛒 Grocery List</h2>
+      <p class="text-muted mb-4">Auto-generated from your current meal plan</p>
+      <div *ngIf="groceryList.length > 0" class="grocery-grid">
+        <div *ngFor="let item of groceryList; let i = index" class="grocery-item" [class.checked]="item.checked" (click)="toggleGrocery(i)">
+          <span class="material-icons">{{ item.checked ? 'check_box' : 'check_box_outline_blank' }}</span>
+          <div class="gi-info">
+            <span class="gi-name">{{ item.name }}</span>
+            <span class="gi-qty">{{ item.quantity }}</span>
+          </div>
+          <span class="gi-cat">{{ item.category }}</span>
+        </div>
+      </div>
+      <div *ngIf="groceryList.length === 0" class="mp-empty-inline">
+        <p class="text-muted">Generate a meal plan first to see your grocery list.</p>
+      </div>
+    </div>
+
+    <!-- Tab: Food Log -->
+    <div *ngIf="activeTab === 'log'" class="mp-log glass-card">
+      <h2>📝 Food Log</h2>
+      <p class="text-muted mb-4">Track what you actually ate today</p>
+      <div class="log-form">
+        <div class="log-form-row">
+          <select [(ngModel)]="logMealType" class="form-input">
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+            <option value="Snack">Snack</option>
+          </select>
+          <input type="text" [(ngModel)]="logFoodName" placeholder="Food name..." class="form-input">
+          <input type="number" [(ngModel)]="logCalories" placeholder="Calories" class="form-input log-num">
+          <input type="number" [(ngModel)]="logProtein" placeholder="Protein (g)" class="form-input log-num">
+          <input type="number" [(ngModel)]="logCarbs" placeholder="Carbs (g)" class="form-input log-num">
+          <input type="number" [(ngModel)]="logFat" placeholder="Fat (g)" class="form-input log-num">
+          <button class="btn btn-primary" (click)="addFoodLog()"><span class="material-icons">add</span></button>
+        </div>
+      </div>
+      <div class="log-entries">
+        <div *ngFor="let entry of foodLogs" class="log-entry">
+          <div class="le-left">
+            <span class="le-type">{{ entry.mealType }}</span>
+            <span class="le-name">{{ entry.foodName }}</span>
+          </div>
+          <div class="le-macros">
+            <span>{{ entry.calories }} kcal</span>
+            <span>P: {{ entry.protein }}g</span>
+            <span>C: {{ entry.carbs }}g</span>
+            <span>F: {{ entry.fat }}g</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Nutrition Graph -->
+    <div *ngIf="activeTab === 'graph'" class="mp-graph glass-card">
+      <h2>📊 Nutrition Growth</h2>
+      <p class="text-muted mb-4">Weekly nutrition adherence and calorie tracking</p>
+      <div style="height: 300px;">
+        <canvas baseChart [data]="nutritionChartData" [options]="chartOptions" type="line"></canvas>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+.pf-container { max-width: 900px; margin: 0 auto; }
+    .pf-header { margin-bottom: 1.5rem; }
+    .pf-header h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+
+    .pf-grid { display: grid; grid-template-columns: 300px 1fr; gap: 1.25rem; }
+    .pf-card { text-align: center; }
+    .pf-avatar-section { margin-bottom: 1.5rem; }
+    .pf-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: white; margin: 0 auto 1rem; box-shadow: 0 0 25px rgba(99,102,241,0.3); }
+    .pf-avatar-section h2 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+    .pf-sport-badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.75rem; border-radius: 50px; background: rgba(99,102,241,0.12); color: var(--primary-color); font-size: 0.78rem; font-weight: 600; margin-top: 0.5rem; }
+    .pf-sport-badge .material-icons { font-size: 0.9rem; }
+    .pf-member { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.75rem; }
+
+    .pf-fitness-score { position: relative; width: 100px; height: 100px; margin: 0 auto; }
+    .pf-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 6; }
+    .ring-fill { fill: none; stroke: var(--primary-color); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 264; transition: stroke-dashoffset 1s; }
+    .pf-ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .pf-ring-val { font-size: 1.75rem; font-weight: 800; color: var(--primary-color); }
+    .pf-ring-label span:last-child { font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; }
+
+    .pf-edit h3 { margin-bottom: 1rem; }
+    .pf-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .pf-field label { display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .pf-saved { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.75rem; color: var(--accent-color); font-size: 0.85rem; }
+    .pf-saved .material-icons { font-size: 1rem; }
+
+    .pf-goals { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+    .pf-goal-tag { padding: 0.35rem 0.85rem; border-radius: 50px; background: rgba(99,102,241,0.12); color: var(--primary-color); font-size: 0.8rem; font-weight: 600; }
+
+    .pf-injuries { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
+    .pf-injury-card { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; border-radius: 10px; background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.15); }
+    .pf-injury-card.resolved { background: rgba(20,184,166,0.06); border-color: rgba(20,184,166,0.15); }
+    .pf-inj-left { display: flex; align-items: center; gap: 0.6rem; }
+    .pf-inj-left .material-icons { font-size: 1.3rem; }
+
+    .btn-xs { padding: 0.3rem 0.6rem !important; font-size: 0.72rem !important; }
+    .text-muted { color: var(--text-muted); }
+    .text-xs { font-size: 0.75rem; }

@@ -1,0 +1,361 @@
+<div class="wo-container">
+  <div class="wo-header">
+    <div>
+      <h1>💪 Workouts <span class="text-muted text-sm font-normal">— Workout Agent</span></h1>
+      <p class="text-muted">AI-powered daily workout plans focused on building specific body parts</p>
+    </div>
+    <div class="wo-header-actions">
+      <button class="btn btn-secondary" (click)="toggleViewMode()">
+        <span class="material-icons">{{ showResult ? 'edit' : 'assessment' }}</span>
+        {{ showResult ? 'Edit Inputs' : 'View Results' }}
+      </button>
+      <button class="btn btn-primary" (click)="generatePlan()" [disabled]="isGenerating">
+        <span class="material-icons">auto_awesome</span> {{ isGenerating ? 'Analyzing...' : 'Generate Plan' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Success Banner -->
+  <div class="ha-success glass-card" *ngIf="showSuccess">
+    <span class="material-icons">check_circle</span>
+    <div>
+      <strong>Workout plan constructed successfully!</strong>
+      <p>AI Coach has assembled your weekly schedule and daily exercises.</p>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="wo-loading glass-card" *ngIf="isGenerating">
+    <div class="loading-spinner"></div>
+    <h3>Workout Agent Designing Your Plan...</h3>
+    <p class="text-muted">Analyzing your sport, fitness level, injuries, and preferences to build the optimal load.</p>
+  </div>
+
+  <!-- INPUTS MODE -->
+  <div *ngIf="!showResult && !isGenerating" class="ha-input-mode">
+    
+    <!-- 1. Automatic Onboarding profile preview -->
+    <div class="glass-card biometric-preview-card animate-fade-in-up">
+      <h3>1. Automatically Used Onboarding Profile Vitals</h3>
+      <p class="text-muted text-sm mb-4">SportFit AI syncs these biometrics directly from your profile settings.</p>
+      <div class="bio-grid" *ngIf="profile">
+        <div class="bio-item"><span>Age</span><strong>{{ profile.age }} yrs</strong></div>
+        <div class="bio-item"><span>Gender</span><strong style="text-transform: capitalize;">{{ profile.gender }}</strong></div>
+        <div class="bio-item"><span>Height</span><strong>{{ profile.height }} cm</strong></div>
+        <div class="bio-item"><span>Weight</span><strong>{{ profile.weight }} kg</strong></div>
+        <div class="bio-item"><span>Body Fat</span><strong>{{ profile.bodyFatPercent }}%</strong></div>
+        <div class="bio-item"><span>Fitness Level</span><strong>{{ profile.fitnessLevel }}/100</strong></div>
+        <div class="bio-item"><span>Sport Target</span><strong>{{ profile.sport }}</strong></div>
+        <div class="bio-item"><span>Primary Goals</span><strong>{{ profile.goals.join(', ') }}</strong></div>
+        <div class="bio-item"><span>Active Injuries</span><strong [style.color]="profile.injuries.length > 0 ? '#f87171' : 'var(--accent-color)'">{{ profile.injuries.length > 0 ? profile.injuries.length + ' active' : 'None' }}</strong></div>
+      </div>
+    </div>
+
+    <!-- 2. Additional Workout Plan Inputs -->
+    <div class="ha-grid">
+      <!-- Training Days Per Week -->
+      <div class="ha-metric-card glass-card animate-fade-in-up delay-100">
+        <div class="hmc-header">
+          <span class="material-icons hmc-icon" style="color:var(--accent-color)">date_range</span>
+          <h3>Training Days Per Week</h3>
+        </div>
+        <p class="text-muted hmc-desc">Select how many days you want to train per week.</p>
+        <div class="meals-count-options">
+          <button *ngFor="let day of [1,2,3,4,5,6,7]" class="meals-count-btn" [class.selected]="trainingDaysPerWeek === day" (click)="trainingDaysPerWeek = day">
+            {{ day }} day{{ day > 1 ? 's' : '' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Workout Duration -->
+      <div class="ha-metric-card glass-card animate-fade-in-up delay-200">
+        <div class="hmc-header">
+          <span class="material-icons hmc-icon" style="color:var(--primary-color)">timer</span>
+          <h3>Workout Duration</h3>
+        </div>
+        <p class="text-muted hmc-desc">Average preferred time per workout session.</p>
+        <div class="preference-options">
+          <button class="preference-btn" [class.selected]="workoutDuration === '15–30 minutes'" (click)="workoutDuration = '15–30 minutes'">15–30m</button>
+          <button class="preference-btn" [class.selected]="workoutDuration === '30–45 minutes'" (click)="workoutDuration = '30–45 minutes'">30–45m</button>
+          <button class="preference-btn" [class.selected]="workoutDuration === '45–60 minutes'" (click)="workoutDuration = '45–60 minutes'">45–60m</button>
+          <button class="preference-btn" [class.selected]="workoutDuration === '60+ minutes'" (click)="workoutDuration = '60+ minutes'">60+m</button>
+        </div>
+      </div>
+
+      <!-- Training Preference -->
+      <div class="ha-metric-card glass-card animate-fade-in-up delay-100">
+        <div class="hmc-header">
+          <span class="material-icons hmc-icon" style="color:#fbbf24">fitness_center</span>
+          <h3>Training Preference</h3>
+        </div>
+        <p class="text-muted hmc-desc">Choose your primary workout methodology.</p>
+        <select class="form-input" [(ngModel)]="trainingPreference">
+          <option value="Strength Training">Strength Training</option>
+          <option value="Cardio">Cardio</option>
+          <option value="HIIT">HIIT</option>
+          <option value="Flexibility & Mobility">Flexibility & Mobility</option>
+          <option value="Sports-Specific Training">Sports-Specific Training</option>
+          <option value="Mixed Training">Mixed Training</option>
+        </select>
+      </div>
+
+      <!-- Available Equipment (Multi-Select) -->
+      <div class="ha-metric-card glass-card">
+        <h3>Available Equipment</h3>
+        <p class="text-muted text-xs mb-3">Select all gear you have access to.</p>
+        <div class="checkbox-options-grid">
+          <button *ngFor="let equip of availableEquipment"
+                  class="checkbox-chip"
+                  [class.selected]="isEquipmentSelected(equip)"
+                  (click)="toggleEquipment(equip)">
+            <span class="material-icons">{{ isEquipmentSelected(equip) ? 'check_box' : 'check_box_outline_blank' }}</span>
+            {{ equip }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Focus Areas (Full Width Multi-Select) -->
+    <div class="glass-card ha-metric-card" style="margin-top: 1rem;">
+      <h3>Focus Areas (Select all that apply)</h3>
+      <p class="text-muted text-xs mb-3">Filter workouts to prioritize these biomechanical categories.</p>
+      <div class="checkbox-options-grid" style="grid-template-columns: repeat(5, 1fr);">
+        <button *ngFor="let focus of availableFocusAreas"
+                class="checkbox-chip"
+                [class.selected]="isFocusAreaSelected(focus)"
+                (click)="toggleFocusArea(focus)">
+          <span class="material-icons">{{ isFocusAreaSelected(focus) ? 'check_box' : 'check_box_outline_blank' }}</span>
+          {{ focus }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS ANALYSIS & WORKOUT PLAN VIEW -->
+  <div *ngIf="showResult && !isGenerating" class="ha-result-mode">
+    <div class="wo-tabs">
+      <button *ngFor="let tab of tabs" class="wo-tab" [class.active]="activeTab === tab.id" (click)="activeTab = tab.id">
+        <span class="material-icons">{{ tab.icon }}</span> {{ tab.label }}
+      </button>
+    </div>
+
+    <!-- Tab: Today's Plan (Results details) -->
+    <div *ngIf="activeTab === 'plan'">
+      <div *ngIf="currentPlan" class="wo-plan">
+        
+        <!-- 1. Workout Plan Overview -->
+        <h3 class="mb-3">1. Workout Plan Overview</h3>
+        <div class="glass-card info-summary-card animate-fade-in-up">
+          <div class="info-summary-grid">
+            <div><span>Plan Name</span><strong>{{ currentPlan.planName }}</strong></div>
+            <div><span>Sport Focus</span><strong>{{ currentPlan.sport }}</strong></div>
+            <div><span>Fitness Goal</span><strong>{{ currentPlan.goal }}</strong></div>
+            <div><span>Training Level</span><strong>{{ currentPlan.trainingLevel }}</strong></div>
+            <div><span>Days/Week</span><strong>{{ currentPlan.trainingDaysPerWeek }} days</strong></div>
+            <div><span>Duration Target</span><strong>{{ currentPlan.workoutDurationRange }}</strong></div>
+            <div><span>Methodology</span><strong>{{ currentPlan.trainingPreference }}</strong></div>
+            <div><span>Focus Areas</span><strong>{{ currentPlan.focusAreas.join(', ') }}</strong></div>
+          </div>
+        </div>
+
+        <!-- 7. AI Coach Summary -->
+        <div class="glass-card ha-summary-card animate-fade-in-up" style="margin-top:1.25rem; margin-bottom: 1.5rem;">
+          <div class="ha-summary-header">
+            <span class="material-icons ai-summary-icon">smart_toy</span>
+            <h3>7. AI Coach Summary</h3>
+          </div>
+          <p class="ai-summary-text">{{ currentPlan.aiCoachSummary }}</p>
+        </div>
+
+        <!-- 2. Weekly Training Schedule -->
+        <h3 class="mb-3">2. Weekly Training Schedule</h3>
+        <div class="weekly-schedule-row-grid">
+          <div *ngFor="let day of currentPlan.weeklySchedule" class="weekly-day-card glass-card" [class.rest-day-card]="day.isRest">
+            <div class="wdc-header">
+              <span class="wdc-day">Day {{ day.dayNum }}</span>
+              <span class="material-icons wdc-icon" [style.color]="day.isRest ? 'var(--text-muted)' : 'var(--accent-color)'">
+                {{ day.isRest ? 'bedtime' : 'fitness_center' }}
+              </span>
+            </div>
+            <h4>{{ day.workoutFocus }}</h4>
+            <span class="wdc-duration" *ngIf="!day.isRest"><span class="material-icons">schedule</span> {{ day.workoutDuration }} mins</span>
+            <p class="wdc-recs">{{ day.recoveryRecommendations }}</p>
+          </div>
+        </div>
+
+        <!-- 3. Daily Workout Details -->
+        <h3 class="mb-3" style="margin-top: 2rem;">3. Daily Workout Details</h3>
+        
+        <!-- Warm-up Detail -->
+        <div class="wo-section glass-card animate-fade-in-up">
+          <h3><span class="material-icons">whatshot</span> Warm-Up: {{ currentPlan.warmupDetail.name }} ({{ currentPlan.warmupDetail.duration }})</h3>
+          <p class="text-muted" style="font-size: 0.88rem; line-height: 1.5;">{{ currentPlan.warmupDetail.instructions }}</p>
+        </div>
+
+        <!-- Main Workout Exercises -->
+        <div class="wo-exercises">
+          <div *ngFor="let ex of currentPlan.exercises; let i = index"
+               class="wo-exercise-card glass-card"
+               [class.completed]="ex.completed">
+            <div class="wec-top">
+              <div class="wec-num">{{ i + 1 }}</div>
+              <div class="wec-info">
+                <h4>{{ ex.name }}</h4>
+                <div class="wec-tags">
+                  <span class="wec-tag">{{ ex.muscleGroup }}</span>
+                  <span class="wec-tag">{{ ex.equipment }}</span>
+                  <span class="wec-tag wec-diff" [class]="ex.difficulty">{{ ex.difficulty }}</span>
+                </div>
+              </div>
+              <button class="btn" [class.btn-primary]="!ex.completed" [class.btn-done]="ex.completed" (click)="completeExercise(ex.id)">
+                <span class="material-icons">{{ ex.completed ? 'check_circle' : 'radio_button_unchecked' }}</span>
+                {{ ex.completed ? 'Done' : 'Complete' }}
+              </button>
+            </div>
+            <div class="wec-details">
+              <div class="wec-stat"><span class="wec-stat-val">{{ ex.sets }}</span><span class="wec-stat-label">Sets</span></div>
+              <div class="wec-stat"><span class="wec-stat-val">{{ ex.reps }}</span><span class="wec-stat-label">Reps</span></div>
+              <div class="wec-stat"><span class="wec-stat-val">{{ ex.restSeconds }}s</span><span class="wec-stat-label">Rest</span></div>
+            </div>
+            <div class="wec-instructions" *ngIf="expandedExercise === ex.id">
+              <h5>Exercise Instructions & Form Tips:</h5>
+              <ol>
+                <li *ngFor="let step of ex.instructions">{{ step }}</li>
+              </ol>
+            </div>
+            <button class="wec-expand-btn" (click)="toggleInstructions(ex.id)">
+              <span class="material-icons">{{ expandedExercise === ex.id ? 'expand_less' : 'expand_more' }}</span>
+              {{ expandedExercise === ex.id ? 'Hide' : 'Show' }} Instructions
+            </button>
+          </div>
+        </div>
+
+        <!-- Cool-down Detail -->
+        <div class="wo-section glass-card animate-fade-in-up">
+          <h3><span class="material-icons">ac_unit</span> Cool-Down: {{ currentPlan.cooldownDetail.name }} ({{ currentPlan.cooldownDetail.duration }})</h3>
+          <p class="text-muted" style="font-size: 0.88rem; line-height: 1.5;">{{ currentPlan.cooldownDetail.instructions }}</p>
+        </div>
+
+
+
+        <!-- 4. Injury & Safety Recommendations -->
+        <h3 class="mb-3" style="margin-top: 2rem;">4. Injury & Safety Recommendations</h3>
+        <div class="ha-grid">
+          <div class="glass-card ha-metric-card" style="border-left: 4px solid #f87171 !important;">
+            <h4 style="display:flex; align-items:center; gap:0.4rem; color:#f87171;"><span class="material-icons">warning</span> Active Precautions</h4>
+            <ul style="margin:0.5rem 0 0; padding-left:1.2rem; font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
+              <li *ngFor="let prec of currentPlan.safety.precautions">{{ prec }}</li>
+            </ul>
+          </div>
+          <div class="glass-card ha-metric-card">
+            <h4 style="display:flex; align-items:center; gap:0.4rem; color:var(--accent-color);"><span class="material-icons">swap_horiz</span> Exercises to Avoid & Safe Alternatives</h4>
+            <div style="font-size:0.8rem; color:var(--text-muted); line-height:1.5; margin-top:0.5rem;">
+              <p><strong>Avoid:</strong> {{ currentPlan.safety.exercisesToAvoid.join(', ') || 'No restrictions' }}</p>
+              <p><strong>Replace with:</strong> {{ currentPlan.safety.safeAlternatives.join(', ') || 'N/A' }}</p>
+              <p style="margin-top:0.4rem; font-size:0.75rem;">Form Guidance: {{ currentPlan.safety.formGuidance }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Progression Recommendations -->
+        <h3 class="mb-3" style="margin-top: 2rem;">5. Progression Recommendations</h3>
+        <div class="glass-card info-summary-card">
+          <div class="progression-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; font-size:0.82rem; line-height:1.5;">
+            <div>
+              <p><strong>When to increase sets:</strong> {{ currentPlan.progression.increaseSets }}</p>
+              <p style="margin-top:0.4rem;"><strong>When to increase reps:</strong> {{ currentPlan.progression.increaseReps }}</p>
+            </div>
+            <div>
+              <p><strong>When to increase intensity:</strong> {{ currentPlan.progression.increaseIntensity }}</p>
+              <p style="margin-top:0.4rem;"><strong>Rest and recovery:</strong> {{ currentPlan.progression.recovery }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Completed Feedback Form -->
+        <div class="glass-card workout-completed-feedback animate-fade-in-up" style="margin-top:2rem;">
+          <h3>Submit Today's Workout Report</h3>
+          <p class="text-muted text-xs mb-3">Submit your feedback so AI Workout Agent can tune difficulty levels.</p>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:center;">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span>Rating (1-5):</span>
+              <select class="form-input" [(ngModel)]="feedbackRating" style="width:70px;">
+                <option *ngFor="let rate of [1,2,3,4,5]" [value]="rate">{{ rate }} ⭐</option>
+              </select>
+            </div>
+            <input type="text" [(ngModel)]="feedbackNotes" placeholder="Any pain, notes, performance weights..." class="form-input" style="flex:1;">
+            <button class="btn btn-primary" (click)="submitWorkoutFeedback()">Log Workout</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tab: Pain Adjustment -->
+    <div *ngIf="activeTab === 'pain'" class="wo-pain glass-card animate-fade-in-up">
+      <div class="pain-header">
+        <span class="material-icons pain-icon">healing</span>
+        <div>
+          <h2>Pain & Injury Adjustment</h2>
+          <p class="text-muted">Report any pain and the Workout Agent will auto-adjust your plan with safe alternatives.</p>
+        </div>
+      </div>
+      <div class="pain-body-grid">
+        <div *ngFor="let part of bodyParts"
+             class="pain-part-card"
+             [class.selected]="selectedPain === part"
+             (click)="selectedPain = part">
+          <span class="material-icons">{{ getPartIcon(part) }}</span>
+          <span>{{ part }}</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" (click)="adjustForPain()" [disabled]="!selectedPain || isGenerating" style="margin-top: 1.5rem;">
+        <span class="material-icons">auto_fix_high</span>
+        Adjust Workout Plan
+      </button>
+      <div class="pain-result" *ngIf="painAdjusted">
+        <span class="material-icons">check_circle</span>
+        <p>Plan adjusted! Exercises targeting <strong>{{ selectedPain }}</strong> have been replaced with safe alternatives.</p>
+      </div>
+    </div>
+
+    <!-- Tab: Muscle Focus -->
+    <div *ngIf="activeTab === 'muscle'" class="wo-muscle glass-card animate-fade-in-up">
+      <h2>Muscle Group Focus</h2>
+      <p class="text-muted mb-4">Click a muscle group to generate a workout specifically targeting that area.</p>
+      <div class="muscle-grid">
+        <div *ngFor="let group of muscleGroups"
+             class="muscle-card"
+             [class.active]="currentPlan?.focusArea === group"
+             (click)="generateForMuscle(group)">
+          <span class="material-icons">{{ getMuscleIcon(group) }}</span>
+          <span class="muscle-name">{{ group }}</span>
+          <span class="muscle-count">{{ getExerciseCount(group) }} exercises</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: History -->
+    <div *ngIf="activeTab === 'history'" class="animate-fade-in-up">
+      <div class="wo-history-list">
+        <div *ngFor="let log of workoutHistory" class="wo-history-item glass-card">
+          <div class="whi-left">
+            <span class="whi-date">{{ log.date }}</span>
+            <h4>{{ log.focusArea }} Day</h4>
+            <span class="text-muted text-sm">{{ log.exercisesCompleted }}/{{ log.totalExercises }} exercises • {{ log.duration }} min</span>
+          </div>
+          <div class="whi-right">
+            <div class="whi-stars">
+              <span *ngFor="let s of [1,2,3,4,5]" class="material-icons" [class.filled]="s <= log.performanceRating">star</span>
+            </div>
+            <span class="whi-cal">{{ log.caloriesBurned }} kcal</span>
+          </div>
+        </div>
+        <div class="wo-empty glass-card" *ngIf="workoutHistory.length === 0">
+          <span class="material-icons">history</span>
+          <p class="text-muted">No workout history yet. Complete your first workout to see it here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

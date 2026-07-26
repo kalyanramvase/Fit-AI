@@ -1,0 +1,87 @@
+<div class="nutrition-container">
+      <div class="glass-card mb-6 flex items-center justify-between">
+        <div>
+          <h2>Daily Macro Breakdown</h2>
+          <p class="text-muted mt-2">Data analyzed by your Dietitian Agent</p>
+        </div>
+        <div class="total-calories">
+          <span class="value">{{ macros?.totalCalories }}</span>
+          <span class="label">kcal</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6">
+        <div class="glass-card flex justify-center items-center">
+          <div style="width: 300px;">
+            <canvas baseChart
+                    [data]="doughnutChartData"
+                    [type]="doughnutChartType"></canvas>
+          </div>
+        </div>
+        
+        <div class="glass-card flex-col justify-center gap-6">
+          <div class="macro-item">
+            <div class="flex justify-between mb-2">
+              <span class="font-medium" style="color: var(--chart-blue)">Protein</span>
+              <span>{{ macros?.protein }}g</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="background: var(--chart-blue); width: 30%"></div>
+            </div>
+          </div>
+          <div class="macro-item">
+            <div class="flex justify-between mb-2">
+              <span class="font-medium" style="color: var(--chart-teal)">Carbs</span>
+              <span>{{ macros?.carbs }}g</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="background: var(--chart-teal); width: 50%"></div>
+            </div>
+          </div>
+          <div class="macro-item">
+            <div class="flex justify-between mb-2">
+              <span class="font-medium" style="color: var(--chart-pink)">Fat</span>
+              <span>{{ macros?.fat }}g</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="background: var(--chart-pink); width: 20%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dietitian Agent UI -->
+      <div class="glass-card mt-6">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-icons text-primary">smart_toy</span>
+          <h3 class="m-0">AI Dietitian Analysis</h3>
+        </div>
+        
+        <div class="agent-chat-box bg-card-dark p-4 rounded-lg mb-4" style="min-height: 150px;">
+          <div *ngIf="!agentResponse && !isLoading" class="text-muted text-center pt-8">
+            Click below to run LangChain analysis on your macros.
+          </div>
+          
+          <div *ngIf="isLoading" class="flex flex-col items-center justify-center pt-6">
+            <div class="loading-spinner mb-2"></div>
+            <p class="text-sm text-primary animate-pulse">Analyzing macro-nutrients...</p>
+          </div>
+          
+          <div *ngIf="agentResponse" class="agent-response animate-fade-in-up">
+            <div class="flex gap-3 mb-3">
+              <div class="agent-avatar"><span class="material-icons text-white text-sm">smart_toy</span></div>
+              <div class="message-bubble bg-primary text-white p-3 rounded-xl rounded-tl-none">
+                <p class="m-0 text-sm" [innerHTML]="agentResponse"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-4">
+          <button class="btn btn-primary w-full flex justify-center items-center gap-2" (click)="runAgentAnalysis()" [disabled]="isLoading">
+            <span class="material-icons">auto_awesome</span>
+            {{ isLoading ? 'Analyzing...' : 'Run Macro Analysis' }}
+          </button>
+        </div>
+      </div>
+    </div>

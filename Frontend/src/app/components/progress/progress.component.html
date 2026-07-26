@@ -1,0 +1,79 @@
+<div class="pg-container">
+      <div class="pg-header">
+        <h1>📊 Progress & Growth Analysis</h1>
+        <p class="text-muted">Comprehensive tracking of your strength, body composition, and training consistency</p>
+      </div>
+
+      <!-- Fitness Score -->
+      <div class="pg-score-card glass-card animate-fade-in-up">
+        <div class="pg-score-left">
+          <svg viewBox="0 0 120 120" class="score-ring">
+            <circle cx="60" cy="60" r="52" class="ring-bg"/>
+            <circle cx="60" cy="60" r="52" class="ring-fill" [style.stroke-dashoffset]="326 - (326 * fitnessLevel / 100)"/>
+          </svg>
+          <div class="score-label">
+            <span class="score-val">{{ fitnessLevel }}</span>
+            <span class="score-text">Overall</span>
+          </div>
+        </div>
+        <div class="pg-score-right">
+          <h3>Overall Fitness Level</h3>
+          <p class="text-muted">Composite score based on strength, consistency, nutrition, and recovery metrics.</p>
+          <div class="score-breakdown">
+            <div *ngFor="let item of scoreBreakdown" class="sb-item">
+              <span class="sb-label">{{ item.label }}</span>
+              <div class="sb-bar"><div class="sb-fill" [style.width.%]="item.value" [style.background]="item.color"></div></div>
+              <span class="sb-val">{{ item.value }}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="pg-charts-grid">
+        <div class="glass-card animate-fade-in-up delay-100">
+          <h3>Strength Progress</h3>
+          <div style="height: 280px;"><canvas baseChart [data]="strengthData" [options]="lineOpts" type="line"></canvas></div>
+        </div>
+        <div class="glass-card animate-fade-in-up delay-200">
+          <h3>Body Composition</h3>
+          <div style="height: 280px;"><canvas baseChart [data]="bodyCompData" [options]="lineOpts" type="line"></canvas></div>
+        </div>
+      </div>
+
+      <div class="pg-charts-grid">
+        <div class="glass-card animate-fade-in-up delay-300">
+          <h3>Training Consistency</h3>
+          <div style="height: 280px;"><canvas baseChart [data]="consistencyData" [options]="barOpts" type="bar"></canvas></div>
+        </div>
+        <div class="glass-card animate-fade-in-up delay-400">
+          <h3>Nutrition Adherence</h3>
+          <div style="height: 280px;"><canvas baseChart [data]="nutritionData" [options]="lineOpts" type="line"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Heatmap -->
+      <div class="glass-card animate-fade-in-up" style="margin-top: 1.25rem;">
+        <h3 class="mb-4">Training Activity (Last 90 Days)</h3>
+        <div class="heatmap-container">
+          <div *ngFor="let day of heatmap" class="heatmap-cell" [class]="'intensity-' + day.intensity" [title]="day.date + ' — ' + day.type"></div>
+        </div>
+        <div class="heatmap-legend">
+          <span class="text-muted text-xs">Less</span>
+          <div class="heatmap-cell intensity-0 legend-cell"></div>
+          <div class="heatmap-cell intensity-1 legend-cell"></div>
+          <div class="heatmap-cell intensity-2 legend-cell"></div>
+          <div class="heatmap-cell intensity-3 legend-cell"></div>
+          <div class="heatmap-cell intensity-4 legend-cell"></div>
+          <span class="text-muted text-xs">More</span>
+        </div>
+      </div>
+
+      <!-- Radar -->
+      <div class="glass-card animate-fade-in-up" style="margin-top: 1.25rem;">
+        <h3 class="mb-4">Fitness Radar</h3>
+        <div style="max-width: 400px; margin: 0 auto;">
+          <canvas baseChart [data]="radarData" type="radar" [options]="radarOpts"></canvas>
+        </div>
+      </div>
+    </div>

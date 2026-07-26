@@ -1,0 +1,64 @@
+<div class="al-container">
+      <div class="al-header">
+        <h1>🗓️ Activity Log</h1>
+        <p class="text-muted">Calendar view of all your daily activities, workouts, and meals</p>
+      </div>
+
+      <!-- Calendar Nav -->
+      <div class="al-cal-nav glass-card">
+        <button class="btn btn-secondary btn-sm" (click)="prevMonth()"><span class="material-icons">chevron_left</span></button>
+        <h3>{{ monthNames[currentMonth] }} {{ currentYear }}</h3>
+        <button class="btn btn-secondary btn-sm" (click)="nextMonth()"><span class="material-icons">chevron_right</span></button>
+      </div>
+
+      <!-- Calendar Grid -->
+      <div class="al-calendar glass-card">
+        <div class="cal-header-row">
+          <div *ngFor="let d of dayNames" class="cal-header-cell">{{ d }}</div>
+        </div>
+        <div class="cal-body">
+          <div *ngFor="let cell of calendarCells" class="cal-cell" [class.empty]="!cell.day" [class.today]="cell.isToday" [class.selected]="selectedDate === cell.dateStr" (click)="selectDay(cell)">
+            <span class="cal-day-num" *ngIf="cell.day">{{ cell.day }}</span>
+            <div class="cal-dots" *ngIf="cell.day">
+              <span class="cal-dot workout" *ngIf="cell.hasWorkout"></span>
+              <span class="cal-dot meal" *ngIf="cell.hasMeals"></span>
+              <span class="cal-dot water" *ngIf="cell.waterMet"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="al-legend">
+        <span class="al-legend-item"><span class="cal-dot workout"></span> Workout</span>
+        <span class="al-legend-item"><span class="cal-dot meal"></span> Meals Logged</span>
+        <span class="al-legend-item"><span class="cal-dot water"></span> Water Goal</span>
+      </div>
+
+      <!-- Selected Day Detail -->
+      <div class="al-detail glass-card" *ngIf="selectedLog">
+        <h3>{{ selectedDate }}</h3>
+        <div class="al-detail-grid">
+          <div class="ald-item"><span class="material-icons" style="color:var(--primary-color)">fitness_center</span><div><span class="ald-label">Workout</span><span class="ald-val">{{ selectedLog.workoutCompleted ? 'Completed ✓' : 'Rest Day' }}</span></div></div>
+          <div class="ald-item"><span class="material-icons" style="color:var(--accent-color)">restaurant</span><div><span class="ald-label">Meals Logged</span><span class="ald-val">{{ selectedLog.mealsLogged }} meals</span></div></div>
+          <div class="ald-item"><span class="material-icons" style="color:#60a5fa">water_drop</span><div><span class="ald-label">Water Intake</span><span class="ald-val">{{ selectedLog.waterGlasses }} glasses</span></div></div>
+          <div class="ald-item"><span class="material-icons" style="color:#a78bfa">bedtime</span><div><span class="ald-label">Sleep</span><span class="ald-val">{{ selectedLog.sleepHours | number:'1.1-1' }}h ({{ selectedLog.sleepQuality }})</span></div></div>
+          <div class="ald-item"><span class="material-icons" style="color:#f87171">monitor_heart</span><div><span class="ald-label">Heart Rate</span><span class="ald-val">{{ selectedLog.heartRate }} bpm</span></div></div>
+          <div class="ald-item"><span class="material-icons" style="color:#fbbf24">local_fire_department</span><div><span class="ald-label">Calories</span><span class="ald-val">{{ selectedLog.caloriesConsumed }} kcal</span></div></div>
+          <div class="ald-item"><span class="material-icons" style="color:var(--secondary-color)">scale</span><div><span class="ald-label">Weight</span><span class="ald-val">{{ selectedLog.weight | number:'1.1-1' }} kg</span></div></div>
+          <div class="ald-item"><span class="material-icons" style="color:#34d399">directions_walk</span><div><span class="ald-label">Steps</span><span class="ald-val">{{ selectedLog.stepsCount | number }}</span></div></div>
+        </div>
+        <div class="ald-mood" *ngIf="selectedLog.mood"><span class="material-icons">mood</span> Mood: {{ selectedLog.mood }}</div>
+      </div>
+
+      <!-- Weekly Summary -->
+      <div class="al-summary glass-card">
+        <h3>Weekly Summary</h3>
+        <div class="als-grid">
+          <div class="als-item"><span class="als-val">{{ weeklyStats.avgSleep | number:'1.1-1' }}h</span><span class="als-label">Avg Sleep</span></div>
+          <div class="als-item"><span class="als-val">{{ weeklyStats.avgHeartRate }}</span><span class="als-label">Avg HR</span></div>
+          <div class="als-item"><span class="als-val">{{ weeklyStats.avgWater }}</span><span class="als-label">Avg Water</span></div>
+          <div class="als-item"><span class="als-val">{{ weeklyStats.workoutDays }}/7</span><span class="als-label">Workout Days</span></div>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,332 @@
+<div class="ha-container">
+  <div class="ha-header">
+    <div>
+      <h1><span class="material-icons ha-title-icon">monitor_heart</span> Health Analysis</h1>
+      <p class="text-muted">Track your daily health metrics and get AI-powered insights</p>
+    </div>
+    <div class="ha-header-actions">
+      <button class="btn btn-secondary" (click)="toggleViewMode()">
+        <span class="material-icons">{{ showResult ? 'edit' : 'assessment' }}</span>
+        {{ showResult ? 'Edit Inputs' : 'View Results' }}
+      </button>
+      <button class="btn btn-primary" (click)="saveAnalysis()" [disabled]="isSaving">
+        <span class="material-icons">save</span> {{ isSaving ? 'Analyzing...' : 'Save & Analyze' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Success Banner -->
+  <div class="ha-success glass-card" *ngIf="showSuccess">
+    <span class="material-icons">check_circle</span>
+    <div>
+      <strong>Health data saved and analyzed successfully!</strong>
+      <p>AI Coach has updated your dashboard and health report details.</p>
+    </div>
+  </div>
+
+  <!-- INPUT MODE -->
+  <div *ngIf="!showResult" class="ha-input-mode">
+    <!-- Health Score Card (Preview) -->
+    <div class="ha-score-card glass-card animate-fade-in-up">
+      <div class="ha-score-left">
+        <svg viewBox="0 0 120 120" class="score-ring">
+          <circle cx="60" cy="60" r="52" class="ring-bg"/>
+          <circle cx="60" cy="60" r="52" class="ring-fill" [style.stroke-dashoffset]="326 - (326 * healthScore / 100)"/>
+        </svg>
+        <div class="score-label">
+          <span class="score-val">{{ healthScore }}</span>
+          <span class="score-text">Health</span>
+        </div>
+      </div>
+      <div class="ha-score-right">
+        <h3>Estimated Health Score: <span [style.color]="getHealthScoreColor()">{{ getHealthScoreStatus() }}</span></h3>
+        <p class="text-muted">Update metrics below to recalculate. Click Save & Analyze to view detailed reports.</p>
+        <div class="ha-score-bars">
+          <div class="hsb-item" *ngFor="let bar of scoreBars">
+            <span class="hsb-label">{{ bar.label }}</span>
+            <div class="hsb-track"><div class="hsb-fill" [style.width.%]="bar.percent" [style.background]="bar.color"></div></div>
+            <span class="hsb-val">{{ bar.value }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics Grid -->
+    <div class="ha-grid">
+      <!-- Sleep Hours -->
+      <div class="ha-metric-card glass-card animate-fade-in-up delay-100">
+        <div class="hmc-header">
+          <span class="material-icons hmc-icon" style="color:#a78bfa">bedtime</span>
+          <h3>1. Sleep Hours</h3>
+        </div>
+        <p class="text-muted hmc-desc">How many hours did you sleep last night?</p>
+        <div class="hmc-slider-group">
+          <input type="range" min="0" max="24" step="0.5" [(ngModel)]="sleepHours" (ngModelChange)="calculateScore()" class="hmc-slider sleep-slider">
+          <div class="hmc-value-display">
+            <span class="hmc-big-val" [style.color]="getSleepColor()">{{ sleepHours }}</span>
+            <span class="hmc-unit">hours</span>
+          </div>
+        </div>
+        <div class="hmc-status" [style.color]="getSleepColor()">
+          <span class="material-icons">{{ sleepHours >= 7 ? 'check_circle' : 'warning' }}</span>
+          {{ getSleepLabel() }}
+        </div>
+      </div>
+
+      <!-- Water Intake -->
+      <div class="ha-metric-card glass-card animate-fade-in-up delay-200">
+        <div class="hmc-header">
+          <span class="material-icons hmc-icon" style="color:#60a5fa">water_drop</span>
+          <h3>2. Daily Water Intake</h3>
+        </div>
+        <p class="text-muted hmc-desc">How much water (in Litres) did you drink?</p>
+        <div class="hmc-slider-group">
+          <input type="range" min="0" max="8" step="0.25" [(ngModel)]="waterIntake" (ngModelChange)="calculateScore()" class="hmc-slider water-slider">
+          <div class="hmc-value-display">
+            <span class="hmc-big-val" style="color:#60a5fa">{{ waterIntake }}</span>
+            <span class="hmc-unit">Litres</span>
+          </div>
+        </div>
+        <div class="hmc-water-visual">
+          <div class="hmc-water-bar"><div class="hmc-water-fill" [style.width.%]="(waterIntake / 4) * 100"></div></div>
+          <span class="text-muted text-xs">Goal: 3–4 L/day</span>
+        </div>
+      </div>
+
+      <!-- Activity Level -->
+      <div class="ha-metric-card glass-card animate-fade-in-up delay-100">
+        <div class="hmc-header">
+          <span class="material-icons hmc-icon" style="color:var(--accent-color)">directions_run</span>
+          <h3>3. Activity Level</h3>
+        </div>
+        <p class="text-muted hmc-desc">How active are you throughout the day?</p>
+        <div class="hmc-options">
+          <button *ngFor="let opt of activityLevels; let i = index"
+                  class="hmc-option-btn"
+                  [class.selected]="activityLevel === opt"
+                  (click)="activityLevel = opt; calculateScore()">
+            <span class="material-icons">{{ activityIcons[i] }}</span>
+            {{ opt }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Training Frequency -->
+      <div class="ha-metric-card glass-card animate-fade-in-up delay-200">
+        <div class="hmc-header">
+          <span class="material-icons hmc-icon" style="color:var(--primary-color)">event_repeat</span>
+          <h3>4. Training Frequency</h3>
+        </div>
+        <p class="text-muted hmc-desc">How often do you train per week?</p>
+        <div class="hmc-options">
+          <button *ngFor="let opt of trainingFrequencies; let i = index"
+                  class="hmc-option-btn"
+                  [class.selected]="trainingFrequency === opt"
+                  (click)="trainingFrequency = opt; calculateScore()">
+            <span class="material-icons">{{ trainingIcons[i] }}</span>
+            {{ opt }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Stress Level -->
+      <div class="ha-metric-card glass-card animate-fade-in-up delay-100">
+        <div class="hmc-header">
+          <span class="material-icons hmc-icon" style="color:#f87171">psychology</span>
+          <h3>5. Stress Level</h3>
+        </div>
+        <p class="text-muted hmc-desc">How stressed do you feel today?</p>
+        <div class="hmc-options hmc-options-row">
+          <button *ngFor="let opt of stressLevels; let i = index"
+                  class="hmc-pill-btn"
+                  [class.selected]="stressLevel === opt"
+                  [class]="'stress-' + i"
+                  (click)="stressLevel = opt; calculateScore()">
+            {{ opt }}
+          </button>
+        </div>
+        <div class="hmc-emoji-row">
+          <span *ngFor="let em of stressEmoji; let i = index"
+                class="hmc-emoji"
+                [class.active]="stressLevel === stressLevels[i]">{{ em }}</span>
+        </div>
+      </div>
+
+      <!-- Energy Level -->
+      <div class="ha-metric-card glass-card animate-fade-in-up delay-200">
+        <div class="hmc-header">
+          <span class="material-icons hmc-icon" style="color:#fbbf24">bolt</span>
+          <h3>6. Energy Level</h3>
+        </div>
+        <p class="text-muted hmc-desc">How is your energy level today?</p>
+        <div class="hmc-options hmc-options-row">
+          <button *ngFor="let opt of energyLevels; let i = index"
+                  class="hmc-pill-btn"
+                  [class.selected]="energyLevel === opt"
+                  [class]="'energy-' + i"
+                  (click)="energyLevel = opt; calculateScore()">
+            {{ opt }}
+          </button>
+        </div>
+        <div class="hmc-energy-bar">
+          <div class="hmc-energy-fill" [style.width.%]="getEnergyPercent()"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS ANALYSIS VIEW -->
+  <div *ngIf="showResult" class="ha-result-mode animate-fade-in-up">
+    <!-- Top Overall Score Card -->
+    <div class="ha-result-score-grid">
+      <div class="glass-card result-radial-card">
+        <h3>1. Overall Health Score</h3>
+        <div class="radial-score-container">
+          <div class="radial-progress-wrapper">
+            <svg viewBox="0 0 120 120" class="score-ring-large">
+              <circle cx="60" cy="60" r="50" class="ring-bg"/>
+              <circle cx="60" cy="60" r="50" class="ring-fill-large" [style.stroke-dashoffset]="314 - (314 * healthScore / 100)" [style.stroke]="getHealthScoreColor()"/>
+            </svg>
+            <div class="radial-label">
+              <span class="radial-number">{{ healthScore }}<span class="radial-total">/100</span></span>
+              <span class="radial-status" [style.background]="getHealthScoreColor() + '20'" [style.color]="getHealthScoreColor()">{{ getHealthScoreStatus() }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Health Metrics (Biometrics derived) -->
+      <div class="glass-card biometric-metrics-card">
+        <h3>2. Key Health Metrics</h3>
+        <div class="metrics-list">
+          <div class="metric-item">
+            <div class="metric-info-left">
+              <span class="material-icons text-muted">accessibility</span>
+              <div>
+                <span class="metric-label">BMI (Body Mass Index)</span>
+                <span class="metric-value">{{ biometricMetrics.bmi }}</span>
+              </div>
+            </div>
+            <span class="metric-badge" [style.background]="getBmiCategoryColor() + '20'" [style.color]="getBmiCategoryColor()">{{ biometricMetrics.bmiCategory }}</span>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-info-left">
+              <span class="material-icons text-muted">local_fire_department</span>
+              <div>
+                <span class="metric-label">BMR (Basal Metabolic Rate)</span>
+                <span class="metric-value">{{ biometricMetrics.bmr }} kcal/day</span>
+              </div>
+            </div>
+            <span class="metric-badge-simple">Resting Energy</span>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-info-left">
+              <span class="material-icons text-muted">sports_gymnastics</span>
+              <div>
+                <span class="metric-label">Daily Calorie Needs</span>
+                <span class="metric-value">{{ biometricMetrics.dailyCalorieNeeds }} kcal/day</span>
+              </div>
+            </div>
+            <span class="metric-badge-simple active-energy" style="color: var(--accent-color)">Active TDEE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Health Summary Section -->
+    <div class="glass-card ha-summary-card animate-fade-in-up">
+      <div class="ha-summary-header">
+        <span class="material-icons ai-summary-icon">smart_toy</span>
+        <h3>7. AI Health Summary</h3>
+      </div>
+      <p class="ai-summary-text">{{ aiSummaryText }}</p>
+    </div>
+
+    <!-- Health Insights List (AI Analysis) -->
+    <div class="glass-card ha-insights-card">
+      <h3>3. Health Insights</h3>
+      <div class="insights-grid">
+        <div class="insight-detail-row">
+          <div class="insight-title"><span class="material-icons" style="color:#a78bfa">bedtime</span> Sleep Analysis</div>
+          <div class="insight-body">{{ insights.sleep }}</div>
+        </div>
+        <div class="insight-detail-row">
+          <div class="insight-title"><span class="material-icons" style="color:#60a5fa">water_drop</span> Hydration Analysis</div>
+          <div class="insight-body">{{ insights.hydration }}</div>
+        </div>
+        <div class="insight-detail-row">
+          <div class="insight-title"><span class="material-icons" style="color:var(--accent-color)">directions_run</span> Activity Analysis</div>
+          <div class="insight-body">{{ insights.activity }}</div>
+        </div>
+        <div class="insight-detail-row">
+          <div class="insight-title"><span class="material-icons" style="color:var(--primary-color)">event_repeat</span> Training Analysis</div>
+          <div class="insight-body">{{ insights.training }}</div>
+        </div>
+        <div class="insight-detail-row">
+          <div class="insight-title"><span class="material-icons" style="color:#f87171">psychology</span> Stress Analysis</div>
+          <div class="insight-body">{{ insights.stress }}</div>
+        </div>
+        <div class="insight-detail-row">
+          <div class="insight-title"><span class="material-icons" style="color:#fbbf24">bolt</span> Energy Analysis</div>
+          <div class="insight-body">{{ insights.energy }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Strengths, Recommendations & Risks -->
+    <div class="ha-insights-blocks-grid">
+      <!-- Strengths -->
+      <div class="glass-card srr-block">
+        <h3 class="srr-title strengths-color"><span class="material-icons">thumb_up_alt</span> 4. Strengths</h3>
+        <div class="srr-cards">
+          <div *ngFor="let strength of strengths" class="srr-item-card strength-border">
+            <span class="material-icons strength-icon">check_circle</span>
+            <span>{{ strength }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="glass-card srr-block">
+        <h3 class="srr-title recs-color"><span class="material-icons">tips_and_updates</span> 5. Recommendations</h3>
+        <div class="srr-cards">
+          <div *ngFor="let rec of recommendations" class="srr-item-card rec-border">
+            <span class="material-icons rec-icon">lightbulb</span>
+            <span>{{ rec }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk Factors -->
+      <div class="glass-card srr-block">
+        <h3 class="srr-title risks-color"><span class="material-icons">warning_amber</span> 6. Risk Factors</h3>
+        <div class="srr-cards">
+          <div *ngFor="let risk of riskFactors" class="srr-item-card risk-border">
+            <span class="material-icons risk-icon">report_problem</span>
+            <span>{{ risk }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History -->
+  <div class="ha-history glass-card animate-fade-in-up" *ngIf="history.length > 0">
+    <h3><span class="material-icons">history</span> Recent Health Logs</h3>
+    <div class="ha-history-grid">
+      <div *ngFor="let log of history" class="ha-history-item" (click)="loadLogToView(log)">
+        <span class="hhi-date">{{ log.date }}</span>
+        <div class="hhi-pills">
+          <span class="hhi-pill" style="color:#a78bfa">🛏️ {{ log.sleepHours }}h</span>
+          <span class="hhi-pill" style="color:#60a5fa">💧 {{ log.waterIntake }}L</span>
+          <span class="hhi-pill" style="color:var(--accent-color)">🏃 {{ log.activityLevel }}</span>
+          <span class="hhi-pill" style="color:#f87171">🧠 {{ log.stressLevel }}</span>
+          <span class="hhi-pill" style="color:#fbbf24">⚡ {{ log.energyLevel }}</span>
+        </div>
+        <span class="hhi-score" [style.color]="getHealthScoreColor(log.healthScore)">Score: {{ log.healthScore }}</span>
+      </div>
+    </div>
+  </div>
+</div>

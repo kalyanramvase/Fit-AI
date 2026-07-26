@@ -1,0 +1,119 @@
+.dash-container { max-width: 1300px; margin: 0 auto; }
+
+    /* Hero */
+    .dash-hero { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding: 2rem; }
+    .hero-left { flex: 1; }
+    .hero-left h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .hero-badges { display: flex; gap: 0.75rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .sport-badge, .fitness-badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.3rem 0.75rem; border-radius: 50px; font-size: 0.75rem; font-weight: 600;
+      background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.2); color: var(--primary-color);
+    }
+    .fitness-badge { background: rgba(20,184,166,0.12); border-color: rgba(20,184,166,0.2); color: var(--accent-color); }
+    .sport-badge .material-icons, .fitness-badge .material-icons { font-size: 0.9rem; }
+    .hero-subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+    .hero-quick-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .quick-btn { gap: 0.4rem; font-size: 0.85rem !important; padding: 0.6rem 1.25rem !important; }
+    .quick-btn .material-icons { font-size: 1.1rem; }
+
+    .hero-right { flex-shrink: 0; margin-left: 2rem; }
+    .fitness-ring { position: relative; width: 120px; height: 120px; }
+    .ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 8; }
+    .ring-fill { fill: none; stroke: var(--primary-color); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 326; transition: stroke-dashoffset 1s ease; }
+    .ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-value { font-size: 1.75rem; font-weight: 800; }
+    .ring-text { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Stats Grid */
+    .dash-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem !important; }
+    .stat-icon-box {
+      width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .stat-icon-box .material-icons { font-size: 1.3rem; color: white; }
+    .stat-info { display: flex; flex-direction: column; }
+    .stat-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; }
+    .stat-value-num { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+
+    /* Main Grid */
+    .dash-main-grid { display: grid; grid-template-columns: 1fr 1fr 280px; gap: 1.25rem; margin-bottom: 1.5rem; }
+
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+    .card-title-group { display: flex; align-items: center; gap: 0.6rem; }
+    .card-icon { font-size: 1.4rem; }
+    .card-header h3 { font-size: 1rem; font-weight: 700; margin: 0; }
+    .card-link { font-size: 0.78rem; color: var(--primary-color); font-weight: 600; text-decoration: none; }
+
+    /* Workout Preview */
+    .workout-preview-item { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .wp-left { display: flex; align-items: center; gap: 0.6rem; }
+    .wp-num { width: 24px; height: 24px; border-radius: 6px; background: rgba(99,102,241,0.12); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: var(--primary-color); }
+    .wp-name { display: block; font-size: 0.82rem; font-weight: 600; }
+    .wp-detail { display: block; font-size: 0.7rem; color: var(--text-muted); }
+    .wp-status { font-size: 1.1rem; color: rgba(255,255,255,0.15); }
+    .wp-status.done { color: var(--accent-color); }
+    .workout-progress-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 4px; margin: 0.75rem 0 0.4rem; overflow: hidden; }
+    .wpb-fill { height: 100%; background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); border-radius: 4px; transition: width 0.5s; }
+
+    /* Meal Preview */
+    .meal-preview-row { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .meal-type-label { font-size: 0.7rem; text-transform: uppercase; color: var(--primary-color); font-weight: 700; width: 80px; }
+    .meal-name-label { flex: 1; font-size: 0.82rem; }
+    .meal-cal-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+
+    .macro-mini-bars { margin-top: 1rem; }
+    .mmb { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+    .mmb-label { font-size: 0.7rem; color: var(--text-muted); width: 50px; }
+    .mmb-track { flex: 1; height: 5px; background: rgba(255,255,255,0.08); border-radius: 5px; overflow: hidden; }
+    .mmb-fill { height: 100%; border-radius: 5px; }
+    .mmb-val { font-size: 0.72rem; font-weight: 600; width: 40px; text-align: right; }
+
+    /* Water Card */
+    .water-card { text-align: center; }
+    .water-visual { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin: 1rem 0; }
+    .water-glass {
+      width: 60px; height: 90px; border: 2px solid rgba(96,165,250,0.3); border-radius: 0 0 12px 12px; border-top: none;
+      position: relative; overflow: hidden; background: rgba(0,0,0,0.2);
+    }
+    .water-fill {
+      position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(59,130,246,0.6), rgba(96,165,250,0.3));
+      transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 0 0 10px 10px;
+    }
+    .water-bubbles { position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); }
+    .bubble { display: block; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.3); position: absolute; animation: rise 2s ease-in infinite; }
+    .b1 { left: -8px; animation-delay: 0s; }
+    .b2 { left: 0; animation-delay: 0.5s; }
+    .b3 { left: 8px; animation-delay: 1s; }
+    @keyframes rise { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-70px); opacity: 0; } }
+
+    .water-info { display: flex; align-items: baseline; gap: 0.15rem; }
+    .water-current { font-size: 2rem; font-weight: 800; color: #60a5fa; }
+    .water-separator { font-size: 1.2rem; color: var(--text-muted); }
+    .water-target { font-size: 1.2rem; color: var(--text-muted); }
+    .water-unit { font-size: 0.7rem; color: var(--text-muted); margin-left: 0.25rem; }
+    .water-controls { display: flex; gap: 0.5rem; justify-content: center; }
+    .water-btn { width: 44px; height: 44px; padding: 0 !important; border-radius: 50% !important; }
+
+    /* Charts Grid */
+    .dash-charts-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.25rem; }
+
+    .consistency-ring-container { display: flex; justify-content: center; margin: 1rem 0; }
+    .ring-large { width: 160px; height: 160px; }
+    .ring-consistency { stroke: var(--accent-color); }
+    .consistency-val { color: var(--accent-color); }
+    .consistency-legend { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 1rem; }
+    .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--text-muted); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    .empty-state { text-align: center; padding: 2rem 0; color: var(--text-muted); }
+    .empty-state .material-icons { font-size: 2.5rem; opacity: 0.3; margin-bottom: 0.5rem; }
+    .empty-state p { font-size: 0.85rem; }
+
+    .text-muted { color: var(--text-muted); }
+    .text-sm { font-size: 0.85rem; }
+    .text-xs { font-size: 0.75rem; }
+    .text-primary { color: var(--primary-color); }
+    .text-center { text-align: center; }
+    .mb-4 { margin-bottom: 1rem; }

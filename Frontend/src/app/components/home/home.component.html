@@ -1,0 +1,196 @@
+<div class="landing-container flex flex-col">
+      <!-- Public Header / Navbar -->
+      <header class="top-navbar flex items-center justify-between glass-card sticky-nav">
+        <div class="navbar-brand flex items-center">
+          <h1 class="logo-text m-0">SportFit <span class="logo-accent">AI</span></h1>
+        </div>
+        <nav class="navbar-nav flex items-center gap-10">
+          <a href="#dashboard-preview" class="nav-link">Dashboard Preview</a>
+          <a href="#genai-agents" class="nav-link">GenAI Agents</a>
+          <a href="#aws-deployment" class="nav-link">AWS Infrastructure</a>
+          <a routerLink="/login" class="nav-link text-primary font-bold">Sign In</a>
+          <a routerLink="/login" class="btn btn-primary ml-6">Get Started</a>
+        </nav>
+      </header>
+
+      <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="hero-section flex items-center justify-center text-center relative overflow-hidden">
+          <div class="glow-bg absolute"></div>
+          <div class="hero-content animate-fade-in-up z-10 max-w-5xl px-6">
+            <div class="badge-pill mb-8">Sports & Fitness: Biometric Trainer & Meal Planner</div>
+            <h2 class="hero-title">Biometric Trainer & Meal Planner</h2>
+            <p class="hero-subtitle text-muted mt-6 mb-10">
+              An interactive dashboard displaying fitness stats, calorie counts, and workout programs. Powered by agentic systems (Dietitian & Workout Agents) and designed to deploy on AWS utilizing S3 streaming and RDS vitals storage.
+            </p>
+            <div class="flex gap-6 justify-center">
+              <a routerLink="/login" class="btn btn-primary btn-lg flex items-center gap-2">
+                <span>Access Dashboard</span>
+                <span class="material-icons text-sm">arrow_forward</span>
+              </a>
+              <a href="#dashboard-preview" class="btn btn-secondary btn-lg">Explore Specifications</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Spacious Section: Dashboard Preview (Fitness Stats, Calorie Count, Workout Programs) -->
+        <section id="dashboard-preview" class="py-32 bg-card-dark">
+          <div class="container mx-auto px-8 max-w-6xl">
+            <div class="text-center mb-20">
+              <h3 class="text-4xl font-bold">Interactive Dashboard Overview</h3>
+              <p class="text-muted mt-4">Manual demonstration of the core metrics monitored by the application.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+              <!-- Fitness Stats Card -->
+              <div class="glass-card p-10 flex flex-col justify-between">
+                <div>
+                  <div class="icon-wrap mb-6 text-primary"><span class="material-icons text-4xl">monitor_heart</span></div>
+                  <h4 class="text-2xl font-bold mb-4">Fitness Stats</h4>
+                  <p class="text-muted leading-relaxed">
+                    Real-time monitoring of daily active minutes, steps count, heart rate variability, and average rest intervals.
+                  </p>
+                </div>
+                <div class="mt-8 pt-6 border-t border-glass text-primary font-bold text-sm">Interactive Tracking Enabled</div>
+              </div>
+
+              <!-- Calorie Count Card -->
+              <div class="glass-card p-10 flex flex-col justify-between">
+                <div>
+                  <div class="icon-wrap mb-6 text-secondary"><span class="material-icons text-4xl">local_fire_department</span></div>
+                  <h4 class="text-2xl font-bold mb-4">Calorie Count</h4>
+                  <p class="text-muted leading-relaxed">
+                    Comprehensive nutritional summaries detailing exact caloric input, metabolic active burn, and macro breakdowns.
+                  </p>
+                </div>
+                <div class="mt-8 pt-6 border-t border-glass text-secondary font-bold text-sm">Dynamic Calculation Enabled</div>
+              </div>
+
+              <!-- Workout Programs Card -->
+              <div class="glass-card p-10 flex flex-col justify-between">
+                <div>
+                  <div class="icon-wrap mb-6 text-accent"><span class="material-icons text-4xl">fitness_center</span></div>
+                  <h4 class="text-2xl font-bold mb-4">Workout Programs</h4>
+                  <p class="text-muted leading-relaxed">
+                    Curated exercise modules including custom weights, targeted rep-ranges, and interactive streaming instructions.
+                  </p>
+                </div>
+                <div class="mt-8 pt-6 border-t border-glass text-accent font-bold text-sm">S3 Cloud Streaming Ready</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Spacious Section: GenAI Agentic System (Dietitian Agent & Workout Agent) -->
+        <section id="genai-agents" class="py-32">
+          <div class="container mx-auto px-8 max-w-5xl">
+            <div class="text-center mb-20">
+              <h3 class="text-4xl font-bold">GenAI Agentic System</h3>
+              <p class="text-muted mt-4">LangChain & LangGraph coordination powering your automated coaching staff.</p>
+            </div>
+
+            <div class="flex flex-col gap-12">
+              <!-- Dietitian Agent Detail -->
+              <div class="glass-card p-12 flex flex-col md:flex-row gap-10 items-center">
+                <div class="md:w-1/2">
+                  <div class="flex items-center gap-3 mb-4">
+                    <span class="material-icons text-primary text-3xl">smart_toy</span>
+                    <h4 class="text-2xl font-bold m-0">Dietitian Agent</h4>
+                  </div>
+                  <p class="text-muted leading-relaxed mb-6">
+                    A specialized GenAI LangChain agent designed to parse macro-nutrients and verify daily logs. It evaluates nutritional input and dynamically suggests recipe changes to prevent nutrient deficiencies.
+                  </p>
+                  <div class="flex gap-4">
+                    <span class="badge-tag">LangChain</span>
+                    <span class="badge-tag">Macro-Nutrient Validation</span>
+                  </div>
+                </div>
+                <div class="md:w-1/2 w-full bg-black bg-opacity-35 p-6 rounded-xl border border-glass">
+                  <div class="flex items-center gap-2 mb-4 text-xs font-mono text-muted">
+                    <span class="status-dot"></span> Dietitian Agent Log Output
+                  </div>
+                  <p class="text-sm font-mono m-0 text-primary">
+                    [LangChain] User logged: 120g protein, 210g carbs.<br/>
+                    [LangChain] Checking protein target for 75kg athlete...<br/>
+                    [Dietitian] Result: target met. Suggesting 15g healthy fats.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Workout Agent Detail -->
+              <div class="glass-card p-12 flex flex-col md:flex-row gap-10 items-center">
+                <div class="md:w-1/2">
+                  <div class="flex items-center gap-3 mb-4">
+                    <span class="material-icons text-secondary text-3xl">auto_awesome</span>
+                    <h4 class="text-2xl font-bold m-0">Workout Agent</h4>
+                  </div>
+                  <p class="text-muted leading-relaxed mb-6">
+                    Powered by LangGraph to orchestrate state loops. Designs custom exercise modules based on user-declared physical limits, ensuring training is effective without risking injury.
+                  </p>
+                  <div class="flex gap-4">
+                    <span class="badge-tag">LangGraph</span>
+                    <span class="badge-tag">Physical Limits Adaptation</span>
+                  </div>
+                </div>
+                <div class="md:w-1/2 w-full bg-black bg-opacity-35 p-6 rounded-xl border border-glass">
+                  <div class="flex items-center gap-2 mb-4 text-xs font-mono text-muted">
+                    <span class="status-dot"></span> Workout Agent Log Output
+                  </div>
+                  <p class="text-sm font-mono m-0 text-secondary">
+                    [LangGraph] State: Input "Mild lower back pain".<br/>
+                    [LangGraph] Node: Filter out barbell deadlifts.<br/>
+                    [Workout] Result: Generated Bird Dogs (3 sets, 12 reps).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Spacious Section: AWS Cloud Deployment Specs -->
+        <section id="aws-deployment" class="py-32 bg-card-dark">
+          <div class="container mx-auto px-8 max-w-5xl">
+            <div class="text-center mb-20">
+              <h3 class="text-4xl font-bold">AWS Deployment Specifications</h3>
+              <p class="text-muted mt-4">Enterprise-grade cloud distribution for media and biometric storage.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+              <div class="glass-card p-8 text-center">
+                <span class="material-icons text-primary text-4xl mb-4">video_library</span>
+                <h4 class="text-xl font-bold mb-3">S3 Stream Player</h4>
+                <p class="text-muted text-sm leading-relaxed m-0">
+                  Instruction videos stream from private AWS S3 buckets directly to the client media interface, ensuring latency-free playback.
+                </p>
+              </div>
+
+              <div class="glass-card p-8 text-center">
+                <span class="material-icons text-secondary text-4xl mb-4">storage</span>
+                <h4 class="text-xl font-bold mb-3">RDS Daily Storage</h4>
+                <p class="text-muted text-sm leading-relaxed m-0">
+                  User daily logs, physical limitations, weights, and resting heart rates are saved in an RDS instance for historical query tracking.
+                </p>
+              </div>
+
+              <div class="glass-card p-8 text-center">
+                <span class="material-icons text-accent text-4xl mb-4">security</span>
+                <h4 class="text-xl font-bold mb-3">Load Balanced VPC</h4>
+                <p class="text-muted text-sm leading-relaxed m-0">
+                  Infrastructure runs inside a Virtual Private Cloud (VPC) protected by security groups and routed behind an EC2 Application Load Balancer.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer flex flex-col items-center justify-center glass-card border-t border-glass">
+        <div class="footer-links flex gap-8 mb-4">
+          <a href="#" class="text-sm text-muted">About Project</a>
+          <a href="#" class="text-sm text-muted">Frontend Handoff Docs</a>
+          <a href="#" class="text-sm text-muted">AWS Configuration</a>
+        </div>
+        <p class="text-xs text-muted m-0">© 2026 Sports & Fitness: Biometric Trainer & Meal Planner. All rights reserved.</p>
+      </footer>
+    </div>

@@ -1,0 +1,51 @@
+<div class="ac-container">
+      <div class="ac-header">
+        <h1>🤖 AI Coach</h1>
+        <p class="text-muted">Chat with your Workout & Dietician agents for personalized guidance</p>
+      </div>
+
+      <!-- Agent Tabs -->
+      <div class="ac-agent-tabs">
+        <button class="ac-agent-tab" [class.active]="activeAgent === 'workout'" (click)="activeAgent = 'workout'">
+          <span class="material-icons">fitness_center</span> Workout Agent
+        </button>
+        <button class="ac-agent-tab" [class.active]="activeAgent === 'dietician'" (click)="activeAgent = 'dietician'">
+          <span class="material-icons">restaurant</span> Dietician Agent
+        </button>
+      </div>
+
+      <!-- Chat Area -->
+      <div class="ac-chat glass-card">
+        <div class="ac-messages" #messagesContainer>
+          <div *ngFor="let msg of messages" class="ac-message" [class.user]="msg.sender === 'user'" [class.agent]="msg.sender !== 'user'">
+            <div class="ac-msg-avatar" *ngIf="msg.sender !== 'user'">
+              <span class="material-icons">{{ msg.sender === 'workout-agent' ? 'fitness_center' : 'restaurant' }}</span>
+            </div>
+            <div class="ac-msg-bubble">
+              <div class="ac-msg-sender" *ngIf="msg.sender !== 'user'">
+                {{ msg.sender === 'workout-agent' ? 'Workout Agent' : 'Dietician Agent' }}
+              </div>
+              <p>{{ msg.text }}</p>
+              <span class="ac-msg-time">{{ msg.timestamp | date:'shortTime' }}</span>
+            </div>
+          </div>
+          <div class="ac-typing" *ngIf="isTyping">
+            <div class="ac-msg-avatar"><span class="material-icons">{{ activeAgent === 'workout' ? 'fitness_center' : 'restaurant' }}</span></div>
+            <div class="typing-dots"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+
+        <!-- Quick Prompts -->
+        <div class="ac-quick-prompts">
+          <button *ngFor="let p of quickPrompts" class="ac-prompt-chip" (click)="sendQuickPrompt(p)">{{ p }}</button>
+        </div>
+
+        <!-- Input -->
+        <div class="ac-input-area">
+          <input type="text" [(ngModel)]="userInput" (keydown.enter)="sendMessage()" placeholder="Ask your AI coach...">
+          <button class="btn btn-primary ac-send-btn" (click)="sendMessage()" [disabled]="!userInput.trim()">
+            <span class="material-icons">send</span>
+          </button>
+        </div>
+      </div>
+    </div>

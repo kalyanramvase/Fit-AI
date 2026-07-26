@@ -1,0 +1,114 @@
+<div class="layout-wrapper">
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" [class.collapsed]="sidebarCollapsed()" (mouseenter)="sidebarCollapsed.set(false)" (mouseleave)="sidebarCollapsed.set(true)">
+
+    <!-- Brand -->
+    <div class="sidebar-brand" routerLink="/dashboard">
+      <span class="material-icons brand-icon">fitness_center</span>
+      <span class="brand-text" *ngIf="!sidebarCollapsed()">SportFit <span class="brand-accent">AI</span></span>
+    </div>
+
+    <!-- User Profile Mini -->
+    <div class="sidebar-user" *ngIf="profile$ | async as profile">
+      <div class="user-avatar-circle">{{ profile.avatar || profile.name.charAt(0) || 'U' }}</div>
+      <div class="user-info-block" *ngIf="!sidebarCollapsed()">
+        <span class="user-display-name">{{ profile.name }}</span>
+        <span class="user-sport-badge" *ngIf="profile.sport">
+          <span class="material-icons">{{ profile.sportIcon }}</span>
+          {{ profile.sport }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <a *ngFor="let item of navItems; let i = index"
+         [routerLink]="item.route"
+         routerLinkActive="nav-active"
+         class="sidebar-nav-item"
+         [title]="item.label">
+        <div class="nav-icon-box">
+          <span class="material-icons">{{ item.icon }}</span>
+        </div>
+        <span class="nav-label" *ngIf="!sidebarCollapsed()">{{ item.label }}</span>
+        <div class="nav-active-indicator"></div>
+      </a>
+    </nav>
+
+    <!-- Logout -->
+    <div class="sidebar-footer">
+      <button class="sidebar-logout" (click)="logout()" title="Sign Out">
+        <span class="material-icons">logout</span>
+        <span *ngIf="!sidebarCollapsed()">Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-area" [class.sidebar-is-collapsed]="sidebarCollapsed()">
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <span class="material-icons">fitness_center</span>
+            <span>SportFit <strong>AI</strong></span>
+          </div>
+          <p class="footer-desc">AI-powered sports training and nutrition platform for peak performance.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn">X</a>
+            <a href="#" class="social-btn">in</a>
+            <a href="#" class="social-btn">fb</a>
+            <a href="#" class="social-btn">yt</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Live Chat</a>
+          <a href="#">Report a Bug</a>
+          <a href="#">FAQs</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Products</h4>
+          <a href="#">Workout Agent</a>
+          <a href="#">Dietician Agent</a>
+          <a href="#">AI Coach</a>
+          <a href="#">Exercise Library</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <a href="#">For Athletes</a>
+          <a href="#">For Coaches</a>
+          <a href="#">For Gyms</a>
+          <a href="#">Competition Prep</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Fitness Support</h4>
+          <a href="#">Injury Recovery</a>
+          <a href="#">Nutrition Guide</a>
+          <a href="#">Training Tips</a>
+          <a href="#">Wearable Setup</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 SportFit AI — Biometric Trainer & Meal Planner</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>

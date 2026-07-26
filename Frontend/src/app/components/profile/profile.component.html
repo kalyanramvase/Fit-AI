@@ -1,0 +1,70 @@
+<div class="pf-container">
+      <div class="pf-header"><h1>👤 Profile</h1><p class="text-muted">Manage your biometrics, sport, goals, and injuries</p></div>
+
+      <div class="pf-grid">
+        <!-- Profile Card -->
+        <div class="glass-card pf-card">
+          <div class="pf-avatar-section">
+            <div class="pf-avatar">{{ profile.avatar || profile.name.charAt(0) || 'U' }}</div>
+            <h2>{{ profile.name }}</h2>
+            <p class="text-muted">{{ profile.email }}</p>
+            <div class="pf-sport-badge" *ngIf="profile.sport">
+              <span class="material-icons">{{ profile.sportIcon }}</span> {{ profile.sport }}
+            </div>
+            <div class="pf-member">Member since {{ profile.memberSince }}</div>
+          </div>
+          <div class="pf-fitness-score">
+            <svg viewBox="0 0 100 100" class="pf-ring">
+              <circle cx="50" cy="50" r="42" class="ring-bg"/>
+              <circle cx="50" cy="50" r="42" class="ring-fill" [style.stroke-dashoffset]="264 - (264 * profile.fitnessLevel / 100)"/>
+            </svg>
+            <div class="pf-ring-label"><span class="pf-ring-val">{{ profile.fitnessLevel }}</span><span>Fitness</span></div>
+          </div>
+        </div>
+
+        <!-- Edit Form -->
+        <div class="glass-card pf-edit">
+          <h3>Edit Biometrics</h3>
+          <div class="pf-form-grid">
+            <div class="pf-field"><label>Name</label><input [(ngModel)]="profile.name" class="form-input"></div>
+            <div class="pf-field"><label>Age</label><input type="number" [(ngModel)]="profile.age" class="form-input"></div>
+            <div class="pf-field"><label>Height (cm)</label><input type="number" [(ngModel)]="profile.height" class="form-input"></div>
+            <div class="pf-field"><label>Weight (kg)</label><input type="number" [(ngModel)]="profile.weight" class="form-input"></div>
+            <div class="pf-field"><label>Body Fat %</label><input type="number" [(ngModel)]="profile.bodyFatPercent" class="form-input"></div>
+            <div class="pf-field">
+              <label>Sport</label>
+              <select [(ngModel)]="profile.sport" class="form-input">
+                <option *ngFor="let s of sports" [value]="s.name">{{ s.name }}</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" (click)="saveProfile()" style="margin-top:1rem;gap:0.4rem;">
+            <span class="material-icons">save</span> Save Changes
+          </button>
+          <div class="pf-saved" *ngIf="saved"><span class="material-icons">check_circle</span> Profile saved successfully!</div>
+        </div>
+      </div>
+
+      <!-- Goals -->
+      <div class="glass-card" style="margin-top:1.25rem;">
+        <h3>Goals</h3>
+        <div class="pf-goals">
+          <span *ngFor="let g of profile.goals" class="pf-goal-tag">{{ g }}</span>
+        </div>
+      </div>
+
+      <!-- Injuries -->
+      <div class="glass-card" style="margin-top:1.25rem;">
+        <h3>Injuries</h3>
+        <div class="pf-injuries" *ngIf="profile.injuries.length > 0">
+          <div *ngFor="let inj of profile.injuries" class="pf-injury-card" [class.resolved]="!inj.isActive">
+            <div class="pf-inj-left">
+              <span class="material-icons" [style.color]="inj.isActive ? '#f87171' : 'var(--accent-color)'">{{ inj.isActive ? 'healing' : 'check_circle' }}</span>
+              <div><strong>{{ inj.bodyPart }}</strong> — {{ inj.severity }}<br><span class="text-muted text-xs">Reported: {{ inj.dateReported | date:'mediumDate' }}</span></div>
+            </div>
+            <button *ngIf="inj.isActive" class="btn btn-secondary btn-xs" (click)="resolveInjury(inj.id)">Mark Resolved</button>
+          </div>
+        </div>
+        <p class="text-muted" *ngIf="profile.injuries.length === 0">No injuries reported.</p>
+      </div>
+    </div>

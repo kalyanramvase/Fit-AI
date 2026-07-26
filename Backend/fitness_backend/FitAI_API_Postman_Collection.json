@@ -1,0 +1,805 @@
+{
+  "info": {
+    "_postman_id": "fitai-api-collection-2026",
+    "name": "FitAI Backend REST APIs",
+    "description": "Postman Collection for verifying and testing all Spring Boot REST API routes for the FitAI application.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@fitness.com\",\n  \"password\": \"password\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/profile",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"user-001\",\n  \"name\": \"Demo User\",\n  \"email\": \"demo@fitness.com\",\n  \"avatar\": \"D\",\n  \"age\": 26,\n  \"gender\": \"male\",\n  \"height\": 175,\n  \"weight\": 71.5,\n  \"bodyFatPercent\": 17.5,\n  \"sport\": \"Gym / Bodybuilding\",\n  \"sportIcon\": \"fitness_center\",\n  \"goals\": [\"Muscle Gain\", \"General Fitness\"],\n  \"injuries\": [\n    {\n      \"id\": \"inj-001\",\n      \"bodyPart\": \"Shoulder\",\n      \"severity\": \"mild\",\n      \"description\": \"Rotator cuff strain\",\n      \"dateReported\": \"2026-07-10\",\n      \"isActive\": true\n    }\n  ],\n  \"fitnessLevel\": 65,\n  \"units\": \"metric\",\n  \"onboarded\": true,\n  \"competitionMode\": false,\n  \"dailyWaterTarget\": 3000,\n  \"dailyCalorieTarget\": 2200\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/profile",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Daily Logs",
+      "item": [
+        {
+          "name": "Get Daily Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/daily-logs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "daily-logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Daily Log",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-07-20\",\n  \"weight\": 71.5,\n  \"sleepHours\": 7.5,\n  \"sleepQuality\": \"good\",\n  \"heartRate\": 68,\n  \"hrv\": 62,\n  \"bloodPressure\": \"120/80\",\n  \"mood\": \"Excellent\",\n  \"notes\": \"Strong workout session in the morning.\",\n  \"waterGlasses\": 10,\n  \"workoutCompleted\": true,\n  \"mealsLogged\": 4,\n  \"caloriesConsumed\": 2150,\n  \"stepsCount\": 11200\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/daily-logs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "daily-logs"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Diet",
+      "item": [
+        {
+          "name": "Get Daily Macros",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/diet/macros",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "diet",
+                "macros"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Today Meals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/diet/meals/today",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "diet",
+                "meals",
+                "today"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Workouts",
+      "item": [
+        {
+          "name": "Get Programs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/workouts",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "workouts"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Progress Analytics",
+      "item": [
+        {
+          "name": "Get Strength Metrics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/progress/strength",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "progress",
+                "strength"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Body Composition",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/progress/composition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "progress",
+                "composition"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Training Heatmap",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/progress/heatmap",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "progress",
+                "heatmap"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Consistency Data",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/progress/consistency",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "progress",
+                "consistency"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Nutrition Adherence",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/progress/nutrition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "progress",
+                "nutrition"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Snapshots List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/progress/snapshots",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "progress",
+                "snapshots"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Performance Growth",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/progress/performance",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "progress",
+                "performance"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dietician Agent",
+      "item": [
+        {
+          "name": "Get Plan by Date",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/dietician/plan?date=2026-07-20",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "dietician",
+                "plan"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-07-20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Save Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-07-20\",\n  \"breakfast\": [\n    {\n      \"id\": \"b1\",\n      \"name\": \"Oatmeal with Banana & Honey\",\n      \"calories\": 350,\n      \"protein\": 12,\n      \"carbs\": 58,\n      \"fat\": 8,\n      \"fiber\": 6,\n      \"portion\": \"1 bowl\",\n      \"category\": \"breakfast\",\n      \"isRecovery\": false,\n      \"instructions\": \"Cook oats, top with banana slices.\"\n    }\n  ],\n  \"morningSnack\": [],\n  \"lunch\": [\n    {\n      \"id\": \"l1\",\n      \"name\": \"Grilled Chicken Breast with Quinoa\",\n      \"calories\": 520,\n      \"protein\": 42,\n      \"carbs\": 48,\n      \"fat\": 14,\n      \"fiber\": 6,\n      \"portion\": \"200g chicken\",\n      \"category\": \"lunch\",\n      \"isRecovery\": false\n    }\n  ],\n  \"afternoonSnack\": [],\n  \"dinner\": [\n    {\n      \"id\": \"d1\",\n      \"name\": \"Baked Fish with Roasted Vegetables\",\n      \"calories\": 420,\n      \"protein\": 35,\n      \"carbs\": 30,\n      \"fat\": 16,\n      \"fiber\": 8,\n      \"portion\": \"200g fish\",\n      \"category\": \"dinner\",\n      \"isRecovery\": false\n    }\n  ],\n  \"extraSnack\": [],\n  \"totalCalories\": 1290,\n  \"totalProtein\": 89,\n  \"totalCarbs\": 136,\n  \"totalFat\": 38,\n  \"totalFiber\": 20,\n  \"sport\": \"Gym / Bodybuilding\",\n  \"goal\": \"Muscle Gain\",\n  \"isRecoveryPlan\": false,\n  \"foodPreference\": \"Non-Vegetarian\",\n  \"mealsPerDay\": 3,\n  \"cookingTime\": \"30 mins\",\n  \"budget\": \"Medium\",\n  \"dailyWater\": 3.5,\n  \"dietitianInsights\": \"Plan matches your macronutrient splits.\",\n  \"hydrationGuidance\": \"Drink water before workout.\",\n  \"aiSummary\": \"Custom split plan.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/dietician/plan",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "dietician",
+                "plan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Food Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/dietician/food-logs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "dietician",
+                "food-logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Log Food Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-07-20\",\n  \"mealType\": \"Breakfast\",\n  \"foodName\": \"Boiled Eggs\",\n  \"calories\": 150,\n  \"protein\": 13,\n  \"carbs\": 1,\n  \"fat\": 10\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/dietician/food-logs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "dietician",
+                "food-logs"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Workout Agent",
+      "item": [
+        {
+          "name": "Get Daily Workout Plan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/workout-agent/plan?date=2026-07-20",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "workout-agent",
+                "plan"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-07-20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Save/Update Workout Plan",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"wp-12345\",\n  \"date\": \"2026-07-20\",\n  \"focusArea\": \"Chest\",\n  \"focusIcon\": \"expand\",\n  \"totalDuration\": 45,\n  \"caloriesBurn\": 300,\n  \"exercises\": [\n    {\n      \"id\": \"e1\",\n      \"name\": \"Barbell Bench Press\",\n      \"muscleGroup\": \"Chest\",\n      \"sets\": 4,\n      \"reps\": 10,\n      \"restSeconds\": 90,\n      \"videoId\": \"bench_press\",\n      \"instructions\": [\"Lie flat on bench\", \"Lower bar to chest\"],\n      \"equipment\": \"Barbell, Bench\",\n      \"difficulty\": \"intermediate\",\n      \"completed\": true\n    }\n  ],\n  \"completed\": true,\n  \"sport\": \"Gym / Bodybuilding\",\n  \"goal\": \"Muscle Gain\",\n  \"warmup\": \"Dynamic stretches\",\n  \"cooldown\": \"Static stretches\",\n  \"trainingDaysPerWeek\": 4,\n  \"workoutDurationRange\": \"45-60 mins\",\n  \"trainingPreference\": \"Strength Training\",\n  \"focusAreas\": [\"Chest\"],\n  \"equipment\": [\"Barbell\"],\n  \"planName\": \"Chest Strength Focus\",\n  \"trainingLevel\": \"Intermediate\",\n  \"warmupDetail\": {\n    \"warmupName\": \"Dynamic Warm-Up\",\n    \"warmupDuration\": \"5 mins\",\n    \"warmupInstructions\": \"Arm swings and torso twists.\"\n  },\n  \"cooldownDetail\": {\n    \"cooldownName\": \"Recovery Stretches\",\n    \"cooldownDuration\": \"5 mins\",\n    \"cooldownInstructions\": \"Chest stretch holding post.\"\n  },\n  \"summary\": {\n    \"totalWorkoutDuration\": 45,\n    \"totalExercises\": 1,\n    \"targetMuscleGroups\": [\"Chest\"],\n    \"estimatedIntensity\": \"Moderate\",\n    \"equipmentUsed\": [\"Barbell\"]\n  },\n  \"safety\": {\n    \"precautions\": [\"Keep flat spine\"],\n    \"exercisesToAvoid\": [],\n    \"safeAlternatives\": [],\n    \"formGuidance\": \"Watch elbow angle\"\n  },\n  \"progression\": {\n    \"increaseSets\": \"Increase weight when reps exceed range.\"\n  },\n  \"aiCoachSummary\": \"Optimized for muscle activation.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/workout-agent/plan",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "workout-agent",
+                "plan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Workout Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/workout-agent/logs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "workout-agent",
+                "logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Log Workout Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-07-20\",\n  \"planId\": \"wp-12345\",\n  \"focusArea\": \"Chest\",\n  \"exercisesCompleted\": 4,\n  \"totalExercises\": 4,\n  \"duration\": 50,\n  \"caloriesBurned\": 350,\n  \"performanceRating\": 5,\n  \"notes\": \"Felt great, strength increase noticed.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/workout-agent/logs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "workout-agent",
+                "logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Water Log",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/workout-agent/water?date=2026-07-20",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "workout-agent",
+                "water"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-07-20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Save Water Log",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-07-20\",\n  \"glasses\": 8,\n  \"target\": 12\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/workout-agent/water",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "workout-agent",
+                "water"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Fitness Summary",
+      "item": [
+        {
+          "name": "Get Telemetry Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer demo-jwt-token-for-demo@fitness.com"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/fitness/stats",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "fitness",
+                "stats"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

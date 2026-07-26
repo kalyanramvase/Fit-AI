@@ -1,0 +1,233 @@
+<div class="landing-page bg-gray-900 text-white min-h-screen font-sans overflow-x-hidden">
+  
+  <!-- Header / Navbar -->
+  <header class="fixed w-full top-0 z-50 glass-header px-8 py-4 flex justify-between items-center transition-all duration-300">
+    <div class="logo flex items-center gap-2 cursor-pointer" routerLink="/">
+      <span class="material-icons text-primary text-3xl">fitness_center</span>
+      <h1 class="text-2xl font-bold tracking-wider m-0">SportFit <span class="text-primary">AI</span></h1>
+    </div>
+    
+    <nav class="hidden md:flex gap-8 items-center">
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#how-it-works" class="nav-link">How It Works</a>
+      <a href="#testimonials" class="nav-link">Testimonials</a>
+    </nav>
+    
+    <div class="cta-buttons flex gap-4">
+      <a routerLink="/login" class="btn btn-secondary">Log In</a>
+      <a routerLink="/login" class="btn btn-primary">Get Started</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+    <!-- Abstract Background Elements -->
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary opacity-20 rounded-full blur-3xl mix-blend-screen animate-blob"></div>
+    <div class="absolute top-1/3 right-1/4 w-72 h-72 bg-secondary opacity-20 rounded-full blur-3xl mix-blend-screen animate-blob animation-delay-2000"></div>
+    
+    <div class="container mx-auto px-6 relative z-10 text-center max-w-4xl">
+      <div class="inline-block mb-6 px-4 py-2 rounded-full border border-gray-700 bg-gray-800 bg-opacity-50 text-sm font-medium text-accent">
+        ✨ Powered by LangChain & LangGraph
+      </div>
+      <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight animate-fade-in-up">
+        Revolutionize Your Training with <br />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">AI-Driven Fitness</span>
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-400 mb-10 max-w-2xl mx-auto animate-fade-in-up animation-delay-300">
+        The world's first biometric trainer and meal planner that adapts to your physical limits in real-time.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up animation-delay-600">
+        <a routerLink="/login" class="btn btn-primary text-lg px-8 py-4 shadow-lg shadow-primary/30">Start Your Journey</a>
+        <a href="#features" class="btn btn-secondary text-lg px-8 py-4">Explore Features</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-24 bg-gray-900 relative z-10">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">Intelligent Systems Working For You</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">Our multi-agent system continuously analyzes your data to optimize your health.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div *ngFor="let feature of features" class="glass-card hover-lift p-8 text-center flex flex-col items-center">
+          <div class="w-16 h-16 rounded-2xl bg-gray-800 flex items-center justify-center mb-6 shadow-lg border border-gray-700">
+            <span class="material-icons text-4xl text-primary">{{ feature.icon }}</span>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">{{ feature.title }}</h3>
+          <p class="text-gray-400 leading-relaxed">{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="py-24 bg-gray-950 relative z-10">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="flex flex-col md:flex-row items-center gap-16">
+        <div class="md:w-1/2">
+          <h2 class="text-4xl font-bold mb-6">How SportFit AI Adapts to You</h2>
+          
+          <div class="space-y-8 mt-10">
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary flex items-center justify-center font-bold text-xl shadow-lg shadow-primary/40">1</div>
+              <div>
+                <h4 class="text-xl font-bold mb-2">Log Your Vitals</h4>
+                <p class="text-gray-400">Input your daily weight, sleep, and mood into our secure RDS backend.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-12 h-12 rounded-full bg-secondary flex items-center justify-center font-bold text-xl shadow-lg shadow-secondary/40">2</div>
+              <div>
+                <h4 class="text-xl font-bold mb-2">Agents Analyze Data</h4>
+                <p class="text-gray-400">The Dietitian and Workout Agents process your metrics to calculate optimal macros and exercise intensity.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-12 h-12 rounded-full bg-accent flex items-center justify-center font-bold text-xl shadow-lg shadow-accent/40">3</div>
+              <div>
+                <h4 class="text-xl font-bold mb-2">Execute Your Plan</h4>
+                <p class="text-gray-400">Stream high-quality instructional videos directly from AWS S3 and follow your custom meal plan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="md:w-1/2">
+          <div class="glass-card p-2 relative overflow-hidden rounded-2xl border border-gray-700 shadow-2xl">
+            <!-- Mock Dashboard Image/Placeholder -->
+            <div class="aspect-[4/3] bg-gray-800 rounded-xl flex items-center justify-center flex-col p-6">
+               <div class="w-full h-8 bg-gray-900 rounded-md mb-4 flex items-center px-4"><div class="w-3 h-3 rounded-full bg-red-500 mr-2"></div><div class="w-3 h-3 rounded-full bg-yellow-500 mr-2"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div>
+               <div class="flex gap-4 w-full h-full">
+                 <div class="w-1/3 bg-gray-900 rounded-lg p-4 flex flex-col gap-2">
+                   <div class="h-4 w-1/2 bg-gray-700 rounded mb-4"></div>
+                   <div class="h-20 w-full bg-gray-800 rounded-lg border border-primary/30"></div>
+                   <div class="h-20 w-full bg-gray-800 rounded-lg"></div>
+                 </div>
+                 <div class="w-2/3 bg-gray-900 rounded-lg p-4 flex flex-col gap-4">
+                   <div class="h-4 w-1/3 bg-gray-700 rounded"></div>
+                   <div class="flex-grow bg-gray-800 rounded-lg border border-gray-700 relative overflow-hidden">
+                      <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-secondary/20 to-transparent"></div>
+                      <svg class="absolute bottom-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+                        <path d="M0,100 L0,80 Q25,60 50,80 T100,50 L100,100 Z" fill="none" stroke="var(--secondary-color)" stroke-width="2"/>
+                      </svg>
+                   </div>
+                 </div>
+               </div>
+            </div>
+            
+            <!-- Floating Elements for realism -->
+            <div class="absolute -right-4 -top-4 bg-gray-800 border border-gray-700 p-4 rounded-xl shadow-xl animate-float">
+              <div class="flex items-center gap-3">
+                <span class="material-icons text-green-400">check_circle</span>
+                <div>
+                  <div class="text-sm font-bold">Macros Met</div>
+                  <div class="text-xs text-gray-400">Protein target reached</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-24 bg-gray-900 relative z-10">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">Real Results</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">See how our AI agents are transforming lives.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div *ngFor="let test of testimonials" class="glass-card p-8 relative">
+          <span class="material-icons absolute top-6 right-8 text-6xl text-gray-800 opacity-50">format_quote</span>
+          <p class="text-lg text-gray-300 italic mb-8 relative z-10">"{{ test.quote }}"</p>
+          <div class="flex items-center gap-4 relative z-10">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center font-bold text-xl shadow-lg">
+              {{ test.avatar }}
+            </div>
+            <div>
+              <h4 class="font-bold text-lg leading-tight">{{ test.name }}</h4>
+              <p class="text-sm text-gray-400">{{ test.role }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-24 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20"></div>
+    <div class="container mx-auto px-6 relative z-10 text-center max-w-3xl">
+      <h2 class="text-4xl font-bold mb-6">Ready to meet your AI Trainer?</h2>
+      <p class="text-xl text-gray-300 mb-10">Join thousands of users optimizing their health with SportFit AI today.</p>
+      <a routerLink="/login" class="btn btn-primary text-xl px-10 py-5 shadow-2xl shadow-primary/50 hover:scale-105 transition-transform duration-300">Create Free Account</a>
+    </div>
+  </section>
+
+  <!-- Spacious Realistic Footer -->
+  <footer class="bg-gray-950 pt-20 pb-10 border-t border-gray-800">
+    <div class="container mx-auto px-6 max-w-7xl">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <div class="col-span-1 md:col-span-1">
+          <div class="logo flex items-center gap-2 mb-6">
+            <span class="material-icons text-primary text-3xl">fitness_center</span>
+            <h2 class="text-2xl font-bold tracking-wider m-0">SportFit <span class="text-primary">AI</span></h2>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6">
+            The next generation of biometric training and meal planning, powered by advanced multi-agent systems.
+          </p>
+          <div class="flex gap-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center hover:bg-primary transition-colors border border-gray-800"><span class="text-sm font-bold">X</span></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center hover:bg-primary transition-colors border border-gray-800"><span class="text-sm font-bold">in</span></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center hover:bg-primary transition-colors border border-gray-800"><span class="text-sm font-bold">fb</span></a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="font-bold mb-6 text-lg">Product</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Biometric Tracking</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Dietitian Agent</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Workout Agent</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Pricing</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-bold mb-6 text-lg">Resources</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Documentation</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">AWS Architecture</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Community</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-bold mb-6 text-lg">Legal</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="text-sm text-gray-500 font-mono">
+          Powered by LangChain & LangGraph • Deployed on AWS VPC
+        </div>
+        <div class="text-sm text-gray-500">
+          © 2026 SportFit AI Systems Inc. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>

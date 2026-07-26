@@ -1,0 +1,185 @@
+<div class="onboarding-page">
+      <!-- Background effects -->
+      <div class="ob-bg-orb ob-bg-orb-1"></div>
+      <div class="ob-bg-orb ob-bg-orb-2"></div>
+      <div class="ob-bg-orb ob-bg-orb-3"></div>
+
+      <div class="ob-container">
+        <!-- Progress Bar -->
+        <div class="ob-progress-bar">
+          <div class="ob-progress-fill" [style.width.%]="(currentStep / totalSteps) * 100"></div>
+        </div>
+        <div class="ob-step-indicators">
+          <div *ngFor="let s of stepLabels; let i = index"
+               class="ob-step-dot"
+               [class.active]="currentStep >= i + 1"
+               [class.current]="currentStep === i + 1">
+            <span class="ob-step-num">{{ i + 1 }}</span>
+            <span class="ob-step-label">{{ s }}</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Sport Selection -->
+        <div class="ob-card animate-fade-in-up" *ngIf="currentStep === 1">
+          <div class="ob-header">
+            <span class="material-icons ob-header-icon">sports_score</span>
+            <h1>Choose Your Sport</h1>
+            <p>Select the sport you want to train for. This helps our AI agents create your personalized plan.</p>
+          </div>
+
+          <div class="ob-sports-grid">
+            <div *ngFor="let sport of sports"
+                 class="ob-sport-card"
+                 [class.selected]="selectedSport === sport.name"
+                 (click)="selectSport(sport)">
+              <span class="material-icons ob-sport-icon">{{ sport.icon }}</span>
+              <span class="ob-sport-name">{{ sport.name }}</span>
+              <span class="material-icons ob-check-icon" *ngIf="selectedSport === sport.name">check_circle</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary ob-next-btn" (click)="nextStep()" [disabled]="!selectedSport">
+            Continue <span class="material-icons">arrow_forward</span>
+          </button>
+        </div>
+
+        <!-- Step 2: Biometrics -->
+        <div class="ob-card animate-fade-in-up" *ngIf="currentStep === 2">
+          <div class="ob-header">
+            <span class="material-icons ob-header-icon">monitor_heart</span>
+            <h1>Your Biometrics</h1>
+            <p>Enter your body measurements so our AI can calculate optimal training intensity and nutrition.</p>
+          </div>
+
+          <div class="ob-form-grid">
+            <div class="ob-form-group">
+              <label>Age</label>
+              <div class="ob-input-wrap">
+                <span class="material-icons">cake</span>
+                <input type="number" [(ngModel)]="age" placeholder="25" min="12" max="80">
+                <span class="ob-unit">years</span>
+              </div>
+            </div>
+
+            <div class="ob-form-group">
+              <label>Gender</label>
+              <div class="ob-gender-selector">
+                <button [class.active]="gender === 'male'" (click)="gender = 'male'">
+                  <span class="material-icons">male</span> Male
+                </button>
+                <button [class.active]="gender === 'female'" (click)="gender = 'female'">
+                  <span class="material-icons">female</span> Female
+                </button>
+                <button [class.active]="gender === 'other'" (click)="gender = 'other'">
+                  <span class="material-icons">transgender</span> Other
+                </button>
+              </div>
+            </div>
+
+            <div class="ob-form-group">
+              <label>Height</label>
+              <div class="ob-input-wrap">
+                <span class="material-icons">height</span>
+                <input type="number" [(ngModel)]="height" placeholder="175" min="100" max="250">
+                <span class="ob-unit">cm</span>
+              </div>
+            </div>
+
+            <div class="ob-form-group">
+              <label>Weight</label>
+              <div class="ob-input-wrap">
+                <span class="material-icons">scale</span>
+                <input type="number" [(ngModel)]="weight" placeholder="72" min="30" max="200">
+                <span class="ob-unit">kg</span>
+              </div>
+            </div>
+
+            <div class="ob-form-group ob-full-width">
+              <label>Body Fat %</label>
+              <div class="ob-input-wrap">
+                <span class="material-icons">percent</span>
+                <input type="number" [(ngModel)]="bodyFat" placeholder="18" min="3" max="50">
+                <span class="ob-unit">%</span>
+              </div>
+              <div class="ob-slider-guide">
+                <span>Athletic: 6-13%</span>
+                <span>Fit: 14-20%</span>
+                <span>Average: 21-30%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ob-btn-row">
+            <button class="btn btn-secondary" (click)="prevStep()">
+              <span class="material-icons">arrow_back</span> Back
+            </button>
+            <button class="btn btn-primary ob-next-btn" (click)="nextStep()"
+                    [disabled]="!age || !height || !weight || !gender">
+              Continue <span class="material-icons">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Goals & Injuries -->
+        <div class="ob-card animate-fade-in-up" *ngIf="currentStep === 3">
+          <div class="ob-header">
+            <span class="material-icons ob-header-icon">emoji_events</span>
+            <h1>Goals & Health Status</h1>
+            <p>Tell us what you want to achieve and any current injuries so the AI can adapt.</p>
+          </div>
+
+          <h3 class="ob-section-title">Select Your Goals</h3>
+          <div class="ob-goals-grid">
+            <div *ngFor="let goal of goals"
+                 class="ob-goal-chip"
+                 [class.selected]="selectedGoals.includes(goal)"
+                 (click)="toggleGoal(goal)">
+              <span class="material-icons">{{ getGoalIcon(goal) }}</span>
+              {{ goal }}
+            </div>
+          </div>
+
+          <h3 class="ob-section-title mt-6">Any Current Injuries? <span class="ob-optional">(Optional)</span></h3>
+          <div class="ob-injury-form">
+            <div class="ob-input-wrap">
+              <span class="material-icons">healing</span>
+              <select [(ngModel)]="injuryPart">
+                <option value="">Select body part...</option>
+                <option *ngFor="let part of bodyParts" [value]="part">{{ part }}</option>
+              </select>
+            </div>
+            <div class="ob-input-wrap">
+              <select [(ngModel)]="injurySeverity">
+                <option value="mild">Mild</option>
+                <option value="moderate">Moderate</option>
+                <option value="severe">Severe</option>
+              </select>
+            </div>
+            <button class="btn btn-secondary ob-add-btn" (click)="addInjury()" [disabled]="!injuryPart">
+              <span class="material-icons">add</span> Add
+            </button>
+          </div>
+          <div class="ob-injury-list" *ngIf="injuries.length > 0">
+            <div *ngFor="let inj of injuries; let i = index" class="ob-injury-tag">
+              <span class="material-icons">healing</span>
+              {{ inj.bodyPart }} — {{ inj.severity }}
+              <button class="ob-remove-btn" (click)="removeInjury(i)">
+                <span class="material-icons">close</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ob-btn-row">
+            <button class="btn btn-secondary" (click)="prevStep()">
+              <span class="material-icons">arrow_back</span> Back
+            </button>
+            <button class="btn btn-primary ob-next-btn" (click)="nextStep()"
+                    [disabled]="selectedGoals.length === 0">
+              Generate My Plan <span class="material-icons">auto_awesome</span>
+            </button>
+          </div>
+        </div>
+
+
+      </div>
+    </div>

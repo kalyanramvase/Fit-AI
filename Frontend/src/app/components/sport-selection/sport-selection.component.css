@@ -1,0 +1,86 @@
+.ss-page {
+      min-height: 100vh;
+      background: var(--bg-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .ss-bg-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15; animation: float 8s ease-in-out infinite; }
+    .ss-bg-1 { width: 400px; height: 400px; background: var(--primary-color); top: 10%; left: 10%; }
+    .ss-bg-2 { width: 300px; height: 300px; background: var(--secondary-color); bottom: 10%; right: 15%; animation-delay: 2s; }
+    .ss-bg-3 { width: 250px; height: 250px; background: var(--accent-color); top: 50%; right: 5%; animation-delay: 4s; }
+    @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-20px) scale(1.05); } }
+
+    .ss-container { width: 100%; max-width: 700px; position: relative; z-index: 10; }
+
+    .ss-card {
+      background: rgba(24, 24, 27, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+      animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .ss-header { text-align: center; margin-bottom: 2rem; }
+    .ss-header-icon { font-size: 3rem; color: var(--primary-color); margin-bottom: 0.5rem; display: block; }
+    .ss-header h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .ss-header p { color: var(--text-muted); font-size: 0.95rem; }
+    .text-primary { color: var(--primary-color); }
+
+    .ss-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .ss-sport-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 1rem 0.5rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+    .ss-sport-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+      background: rgba(99, 102, 241, 0.08);
+      transform: translateY(-2px);
+    }
+    .ss-sport-card.selected {
+      border-color: var(--primary-color);
+      background: rgba(99, 102, 241, 0.15);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+    }
+
+    .ss-sport-icon { font-size: 1.8rem; color: var(--text-muted); transition: color 0.3s; }
+    .ss-sport-card.selected .ss-sport-icon { color: var(--primary-color); }
+    .ss-sport-name { font-size: 0.7rem; text-align: center; font-weight: 500; }
+    .ss-check { position: absolute; top: 6px; right: 6px; font-size: 1rem; color: var(--primary-color); }
+
+    .ss-continue-btn {
+      width: 100%;
+      gap: 0.5rem;
+      padding: 1rem !important;
+      font-size: 1.05rem !important;
+      justify-content: center;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .ss-grid { grid-template-columns: repeat(3, 1fr); }
+    }

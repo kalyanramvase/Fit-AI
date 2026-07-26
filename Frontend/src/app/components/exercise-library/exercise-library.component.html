@@ -1,0 +1,56 @@
+<div class="el-container">
+      <div class="el-header">
+        <h1>📚 Exercise Library</h1>
+        <p class="text-muted">Browse 30+ exercises with instructions, video guidance, and muscle targeting</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="el-filters glass-card">
+        <div class="el-search">
+          <span class="material-icons">search</span>
+          <input type="text" [(ngModel)]="searchQuery" (ngModelChange)="filterExercises()" placeholder="Search exercises...">
+        </div>
+        <div class="el-filter-chips">
+          <button class="filter-chip" [class.active]="selectedMuscle === 'All'" (click)="filterByMuscle('All')">All</button>
+          <button *ngFor="let m of muscleGroups" class="filter-chip" [class.active]="selectedMuscle === m" (click)="filterByMuscle(m)">{{ m }}</button>
+        </div>
+        <div class="el-filter-chips">
+          <button *ngFor="let d of difficulties" class="filter-chip diff-chip" [class.active]="selectedDifficulty === d" [class]="d" (click)="filterByDifficulty(d)">{{ d }}</button>
+        </div>
+      </div>
+
+      <div class="el-count text-muted text-sm">Showing {{ filtered.length }} exercises</div>
+
+      <!-- Grid -->
+      <div class="el-grid">
+        <div *ngFor="let ex of filtered" class="el-card glass-card" (click)="toggleExpand(ex.id)">
+          <div class="elc-top">
+            <div class="elc-muscle-badge">{{ ex.muscleGroup }}</div>
+            <span class="elc-diff" [class]="ex.difficulty">{{ ex.difficulty }}</span>
+          </div>
+          <h3>{{ ex.name }}</h3>
+          <div class="elc-meta">
+            <span><span class="material-icons">repeat</span> {{ ex.sets }} × {{ ex.reps }}</span>
+            <span><span class="material-icons">timer</span> {{ ex.restSeconds }}s rest</span>
+          </div>
+          <div class="elc-equipment">
+            <span class="material-icons">build</span> {{ ex.equipment }}
+          </div>
+
+          <div class="elc-expanded" *ngIf="expandedId === ex.id" (click)="$event.stopPropagation()">
+            <div class="elc-video-placeholder">
+              <span class="material-icons">play_circle</span>
+              <span>Demo Video: {{ ex.name }}</span>
+            </div>
+            <h4>Step-by-Step Instructions</h4>
+            <ol>
+              <li *ngFor="let step of ex.instructions">{{ step }}</li>
+            </ol>
+            <div class="elc-tips">
+              <span class="material-icons">lightbulb</span>
+              <span>Pro Tip: Focus on form over weight. Control the negative portion of each rep for maximum muscle engagement.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

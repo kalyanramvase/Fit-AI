@@ -1,0 +1,44 @@
+.st-container { max-width: 700px; margin: 0 auto; }
+    .st-header { margin-bottom: 1.5rem; }
+    .st-header h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    .st-section { margin-bottom: 1.25rem; }
+    .st-section h3 { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; margin-bottom: 1rem; }
+    .st-section h3 .material-icons { font-size: 1.2rem; color: var(--primary-color); }
+
+    .st-toggle-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .st-toggle-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); }
+    .st-toggle-label { display: block; font-size: 0.9rem; font-weight: 600; }
+    .st-toggle-desc { display: block; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    .toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; cursor: pointer; inset: 0; background: rgba(255,255,255,0.1); border-radius: 24px; transition: 0.3s; }
+    .toggle-slider:before { content: ''; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s; }
+    input:checked + .toggle-slider { background: var(--primary-color); }
+    input:checked + .toggle-slider:before { transform: translateX(20px); }
+
+    .st-unit-options { display: flex; gap: 0.5rem; }
+    .st-unit-btn { flex: 1; padding: 0.75rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: var(--text-muted); font-family: var(--font-family); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.25s; }
+    .st-unit-btn.active { background: rgba(99,102,241,0.12); border-color: var(--primary-color); color: white; }
+
+    .st-theme-grid { display: flex; gap: 0.5rem; }
+    .st-color-option { width: 36px; height: 36px; border-radius: 50%; cursor: pointer; border: 3px solid transparent; transition: all 0.25s; }
+    .st-color-option:hover { transform: scale(1.15); }
+    .st-color-option.active { border-color: white; box-shadow: 0 0 15px currentColor; }
+
+    .st-integrations { display: flex; flex-direction: column; gap: 0.5rem; }
+    .st-device { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); }
+    .st-device.connected { border-color: rgba(20,184,166,0.2); }
+    .st-dev-name { display: block; font-weight: 600; font-size: 0.9rem; }
+    .st-dev-status { display: block; font-size: 0.72rem; color: var(--text-muted); }
+    .st-device.connected .st-dev-status { color: var(--accent-color); }
+    .btn-xs { padding: 0.3rem 0.6rem !important; font-size: 0.72rem !important; }
+    .btn-danger { background: rgba(239,68,68,0.15) !important; color: #f87171 !important; border: 1px solid rgba(239,68,68,0.2) !important; box-shadow: none !important; gap: 0.4rem; }
+    .btn-danger:hover { background: rgba(239,68,68,0.25) !important; }
+
+    .st-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .st-info-grid > div { padding: 0.6rem; border-radius: 8px; background: rgba(255,255,255,0.03); font-size: 0.85rem; }
+    .st-info-grid span { display: block; font-size: 0.68rem; margin-bottom: 0.15rem; }
+
+    .text-muted { color: var(--text-muted); }
+    .text-sm { font-size: 0.85rem; }
