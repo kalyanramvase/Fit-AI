@@ -2,20 +2,23 @@ package com.fitai.backend.controller;
 
 import com.fitai.backend.model.Meal;
 import com.fitai.backend.service.DietService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Map;
 
-@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/diet")
 public class DietController {
 
-    @Autowired
-    private DietService dietService;
+    private final DietService dietService;
+
+    public DietController(DietService dietService) {
+        this.dietService = dietService;
+    }
 
     @GetMapping("/macros")
     public ResponseEntity<Map<String, Object>> getDailyMacros() {

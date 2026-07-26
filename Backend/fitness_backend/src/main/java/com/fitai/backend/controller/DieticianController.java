@@ -3,20 +3,26 @@ package com.fitai.backend.controller;
 import com.fitai.backend.model.FoodLogEntry;
 import com.fitai.backend.model.MealPlan;
 import com.fitai.backend.service.DieticianService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Optional;
 
-@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/dietician")
 public class DieticianController {
 
-    @Autowired
-    private DieticianService dieticianService;
+    private final DieticianService dieticianService;
+
+    public DieticianController(DieticianService dieticianService) {
+        this.dieticianService = dieticianService;
+    }
 
     @GetMapping("/plan")
     public ResponseEntity<MealPlan> getPlanByDate(@RequestParam("date") String date) {

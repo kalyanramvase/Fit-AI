@@ -2,7 +2,6 @@ package com.fitai.backend.service;
 
 import com.fitai.backend.model.UserProfile;
 import com.fitai.backend.repository.UserProfileRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -10,11 +9,15 @@ import java.util.Optional;
 @Service
 public class UserProfileService {
 
-    @Autowired
-    private UserProfileRepository userProfileRepository;
+    private static final String DEFAULT_USER_ID = "user-001";
+    private final UserProfileRepository userProfileRepository;
+
+    public UserProfileService(UserProfileRepository userProfileRepository) {
+        this.userProfileRepository = userProfileRepository;
+    }
 
     public UserProfile getProfile() {
-        Optional<UserProfile> profile = userProfileRepository.findById("user-001");
+        Optional<UserProfile> profile = userProfileRepository.findById(DEFAULT_USER_ID);
         return profile.orElseGet(() -> {
             UserProfile fallback = createFallbackProfile();
             return userProfileRepository.save(fallback);
@@ -22,7 +25,7 @@ public class UserProfileService {
     }
 
     public UserProfile updateProfile(UserProfile updatedProfile) {
-        UserProfile existing = userProfileRepository.findById("user-001").orElseGet(this::createFallbackProfile);
+        UserProfile existing = userProfileRepository.findById(DEFAULT_USER_ID).orElseGet(this::createFallbackProfile);
         
         existing.setName(updatedProfile.getName());
         existing.setEmail(updatedProfile.getEmail());
@@ -53,7 +56,7 @@ public class UserProfileService {
 
     private UserProfile createFallbackProfile() {
         UserProfile up = new UserProfile();
-        up.setId("user-001");
+        up.setId(DEFAULT_USER_ID);
         up.setName("Demo User");
         up.setEmail("demo@fitness.com");
         up.setAvatar("D");

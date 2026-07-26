@@ -5,18 +5,25 @@ import com.fitai.backend.dto.StrengthMetrics;
 import com.fitai.backend.dto.TrainingHeatmap;
 import com.fitai.backend.model.ProgressSnapshot;
 import com.fitai.backend.repository.ProgressSnapshotRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.security.SecureRandom;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Service
 public class ProgressService {
 
-    @Autowired
-    private ProgressSnapshotRepository progressSnapshotRepository;
+    private final SecureRandom random = new SecureRandom();
+    private final ProgressSnapshotRepository progressSnapshotRepository;
+
+    public ProgressService(ProgressSnapshotRepository progressSnapshotRepository) {
+        this.progressSnapshotRepository = progressSnapshotRepository;
+    }
 
     public StrengthMetrics getStrengthMetrics() {
         List<String> labels = List.of("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul");
@@ -53,10 +60,10 @@ public class ProgressService {
                 intensity = 0;
                 type = "rest";
             } else if (dayOfWeek == 3 || dayOfWeek == 6) {
-                intensity = Math.random() > 0.3 ? 1 : 2;
+                intensity = random.nextDouble() > 0.3 ? 1 : 2;
                 type = "active_recovery";
             } else {
-                intensity = (int)(Math.random() * 3) + 2;
+                intensity = random.nextInt(3) + 2;
                 type = "workout";
             }
 
@@ -104,8 +111,8 @@ public class ProgressService {
                         18.0 + (6.0 - i) * 0.5 - 3.0,
                         (int)(60.0 - (6.0 - i) * 5 + 30),
                         60 + i * 3,
-                        70 + (int)(Math.random() * 15),
-                        65 + (int)(Math.random() * 20)
+                        70 + random.nextInt(15),
+                        65 + random.nextInt(20)
                 );
                 progressSnapshotRepository.save(p);
                 snapshots.add(p);

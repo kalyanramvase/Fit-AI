@@ -4,20 +4,27 @@ import com.fitai.backend.model.DailyWorkoutPlan;
 import com.fitai.backend.model.WaterLog;
 import com.fitai.backend.model.WorkoutLog;
 import com.fitai.backend.service.WorkoutAgentService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Optional;
 
-@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/workout-agent")
 public class WorkoutAgentController {
 
-    @Autowired
-    private WorkoutAgentService workoutAgentService;
+    private final WorkoutAgentService workoutAgentService;
+
+    public WorkoutAgentController(WorkoutAgentService workoutAgentService) {
+        this.workoutAgentService = workoutAgentService;
+    }
 
     @GetMapping("/plan")
     public ResponseEntity<DailyWorkoutPlan> getPlanByDate(@RequestParam("date") String date) {

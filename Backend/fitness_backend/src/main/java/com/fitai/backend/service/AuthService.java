@@ -3,9 +3,8 @@ package com.fitai.backend.service;
 import com.fitai.backend.dto.LoginResponse;
 import com.fitai.backend.model.User;
 import com.fitai.backend.model.UserProfile;
-import com.fitai.backend.repository.UserRepository;
 import com.fitai.backend.repository.UserProfileRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.fitai.backend.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -15,24 +14,29 @@ import java.util.Optional;
 @Service
 public class AuthService {
 
-    @Autowired
-    private UserRepository userRepository;
+    private static final String DEFAULT_USER_ID = "user-001";
+    private static final String DEFAULT_PASSWORD = "demoPassword123!";
 
-    @Autowired
-    private UserProfileRepository userProfileRepository;
+    private final UserRepository userRepository;
+    private final UserProfileRepository userProfileRepository;
+
+    public AuthService(UserRepository userRepository, UserProfileRepository userProfileRepository) {
+        this.userRepository = userRepository;
+        this.userProfileRepository = userProfileRepository;
+    }
 
     public LoginResponse authenticate(String email, String password) {
         Optional<User> existingUser = userRepository.findById(email);
         User user;
         if (existingUser.isEmpty()) {
-            user = new User(email, "Demo User", password != null ? password : "password");
+            user = new User(email, "Demo User", password != null ? password : DEFAULT_PASSWORD);
             userRepository.save(user);
 
             // Create default profile if not exists
-            Optional<UserProfile> profile = userProfileRepository.findById("user-001");
+            Optional<UserProfile> profile = userProfileRepository.findById(DEFAULT_USER_ID);
             if (profile.isEmpty()) {
                 UserProfile up = new UserProfile();
-                up.setId("user-001");
+                up.setId(DEFAULT_USER_ID);
                 up.setName(user.getName());
                 up.setEmail(user.getEmail());
                 up.setAvatar("D");

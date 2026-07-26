@@ -1,29 +1,37 @@
 package com.fitai.backend.controller;
 
-import com.fitai.backend.dto.*;
+import com.fitai.backend.dto.ChatRequest;
+import com.fitai.backend.dto.ChatResponse;
+import com.fitai.backend.dto.HealthAnalysisRequest;
+import com.fitai.backend.dto.HealthAnalysisResponse;
+import com.fitai.backend.dto.MealPlanRequest;
+import com.fitai.backend.dto.WorkflowResponse;
+import com.fitai.backend.dto.WorkoutPlanRequest;
 import com.fitai.backend.model.DailyWorkoutPlan;
 import com.fitai.backend.model.MealPlan;
 import com.fitai.backend.model.UserProfile;
 import com.fitai.backend.service.AiService;
 import com.fitai.backend.service.DieticianService;
 import com.fitai.backend.service.WorkoutAgentService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/v1")
 public class AiController {
 
-    @Autowired
-    private AiService aiService;
+    private final AiService aiService;
+    private final WorkoutAgentService workoutAgentService;
+    private final DieticianService dieticianService;
 
-    @Autowired
-    private WorkoutAgentService workoutAgentService;
-
-    @Autowired
-    private DieticianService dieticianService;
+    public AiController(AiService aiService, WorkoutAgentService workoutAgentService, DieticianService dieticianService) {
+        this.aiService = aiService;
+        this.workoutAgentService = workoutAgentService;
+        this.dieticianService = dieticianService;
+    }
 
     @PostMapping("/health-analysis")
     public ResponseEntity<HealthAnalysisResponse> analyzeHealth(@RequestBody HealthAnalysisRequest request) {

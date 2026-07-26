@@ -2,7 +2,6 @@ package com.fitai.backend.service;
 
 import com.fitai.backend.model.Meal;
 import com.fitai.backend.repository.MealRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -12,8 +11,11 @@ import java.util.Map;
 @Service
 public class DietService {
 
-    @Autowired
-    private MealRepository mealRepository;
+    private final MealRepository mealRepository;
+
+    public DietService(MealRepository mealRepository) {
+        this.mealRepository = mealRepository;
+    }
 
     public Map<String, Object> calculateDailyMacros() {
         List<Meal> meals = mealRepository.findAll();

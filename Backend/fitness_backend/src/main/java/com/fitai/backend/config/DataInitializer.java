@@ -1,11 +1,21 @@
 package com.fitai.backend.config;
 
-import com.fitai.backend.model.*;
-import com.fitai.backend.repository.*;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.fitai.backend.model.DailyLog;
+import com.fitai.backend.model.Injury;
+import com.fitai.backend.model.Meal;
+import com.fitai.backend.model.User;
+import com.fitai.backend.model.UserProfile;
+import com.fitai.backend.model.WorkoutModule;
+import com.fitai.backend.model.WorkoutProgram;
+import com.fitai.backend.repository.DailyLogRepository;
+import com.fitai.backend.repository.MealRepository;
+import com.fitai.backend.repository.UserProfileRepository;
+import com.fitai.backend.repository.UserRepository;
+import com.fitai.backend.repository.WorkoutProgramRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import java.security.SecureRandom;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -14,23 +24,30 @@ import java.util.List;
 @Component
 public class DataInitializer implements CommandLineRunner {
 
-    @Autowired
-    private UserRepository userRepository;
+    private static final String DEFAULT_USER_PASSWORD = "demoPassword123!";
+    private final SecureRandom random = new SecureRandom();
 
-    @Autowired
-    private UserProfileRepository userProfileRepository;
+    private final UserRepository userRepository;
+    private final UserProfileRepository userProfileRepository;
+    private final WorkoutProgramRepository workoutProgramRepository;
+    private final MealRepository mealRepository;
+    private final DailyLogRepository dailyLogRepository;
 
-    @Autowired
-    private WorkoutProgramRepository workoutProgramRepository;
-
-    @Autowired
-    private MealRepository mealRepository;
-
-    @Autowired
-    private DailyLogRepository dailyLogRepository;
+    public DataInitializer(
+            UserRepository userRepository,
+            UserProfileRepository userProfileRepository,
+            WorkoutProgramRepository workoutProgramRepository,
+            MealRepository mealRepository,
+            DailyLogRepository dailyLogRepository) {
+        this.userRepository = userRepository;
+        this.userProfileRepository = userProfileRepository;
+        this.workoutProgramRepository = workoutProgramRepository;
+        this.mealRepository = mealRepository;
+        this.dailyLogRepository = dailyLogRepository;
+    }
 
     @Override
-    public void run(String... args) throws Exception {
+    public void run(String... args) {
         seedUserAndProfile();
         seedWorkoutPrograms();
         seedTodayMeals();
@@ -39,7 +56,7 @@ public class DataInitializer implements CommandLineRunner {
 
     private void seedUserAndProfile() {
         if (userRepository.findById("demo@fitness.com").isEmpty()) {
-            User user = new User("demo@fitness.com", "Demo User", "password");
+            User user = new User("demo@fitness.com", "Demo User", DEFAULT_USER_PASSWORD);
             userRepository.save(user);
         }
 
@@ -146,18 +163,18 @@ public class DataInitializer implements CommandLineRunner {
                 log.setUserId("user-001");
                 log.setDate(date.format(formatter));
                 log.setWeight(72.0 - (30 - i) * 0.05);
-                log.setSleepHours(6.5 + Math.random() * 2);
+                log.setSleepHours(6.5 + random.nextDouble() * 2);
                 log.setSleepQuality(sleepQualities[i % sleepQualities.length]);
-                log.setHeartRate((int) (65 + Math.random() * 15));
-                log.setHrv((int) (55 + Math.random() * 20));
+                log.setHeartRate(65 + random.nextInt(15));
+                log.setHrv(55 + random.nextInt(20));
                 log.setBloodPressure("120/80");
                 log.setMood(moods[i % moods.length]);
                 log.setNotes("Self-seeded historical day log.");
-                log.setWaterGlasses((int) (5 + Math.random() * 6));
-                log.setWorkoutCompleted(Math.random() > 0.4);
-                log.setMealsLogged((int) (2 + Math.random() * 3));
-                log.setCaloriesConsumed((int) (1800 + Math.random() * 600));
-                log.setStepsCount((int) (5000 + Math.random() * 7000));
+                log.setWaterGlasses(5 + random.nextInt(6));
+                log.setWorkoutCompleted(random.nextBoolean());
+                log.setMealsLogged(2 + random.nextInt(3));
+                log.setCaloriesConsumed(1800 + random.nextInt(600));
+                log.setStepsCount(5000 + random.nextInt(7000));
 
                 dailyLogRepository.save(log);
             }

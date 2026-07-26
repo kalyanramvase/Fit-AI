@@ -6,7 +6,6 @@ import com.fitai.backend.model.WorkoutLog;
 import com.fitai.backend.repository.DailyWorkoutPlanRepository;
 import com.fitai.backend.repository.WaterLogRepository;
 import com.fitai.backend.repository.WorkoutLogRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,22 +15,26 @@ import java.util.UUID;
 @Service
 public class WorkoutAgentService {
 
-    @Autowired
-    private DailyWorkoutPlanRepository dailyWorkoutPlanRepository;
+    private final DailyWorkoutPlanRepository dailyWorkoutPlanRepository;
+    private final WorkoutLogRepository workoutLogRepository;
+    private final WaterLogRepository waterLogRepository;
 
-    @Autowired
-    private WorkoutLogRepository workoutLogRepository;
-
-    @Autowired
-    private WaterLogRepository waterLogRepository;
+    public WorkoutAgentService(
+            DailyWorkoutPlanRepository dailyWorkoutPlanRepository,
+            WorkoutLogRepository workoutLogRepository,
+            WaterLogRepository waterLogRepository) {
+        this.dailyWorkoutPlanRepository = dailyWorkoutPlanRepository;
+        this.workoutLogRepository = workoutLogRepository;
+        this.waterLogRepository = waterLogRepository;
+    }
 
     public Optional<DailyWorkoutPlan> getPlanByDate(String date) {
         return dailyWorkoutPlanRepository.findByDate(date);
     }
 
     public DailyWorkoutPlan updatePlan(DailyWorkoutPlan plan) {
-        if (plan.getId() == null || plan.getId().trim().isEmpty()) {
-            plan.setId("wp-" + UUID.randomUUID().toString());
+        if (plan.getId() == null || plan.getId().isBlank()) {
+            plan.setId("wp-" + UUID.randomUUID());
         }
         return dailyWorkoutPlanRepository.save(plan);
     }
@@ -41,8 +44,8 @@ public class WorkoutAgentService {
     }
 
     public WorkoutLog saveLog(WorkoutLog log) {
-        if (log.getId() == null || log.getId().trim().isEmpty()) {
-            log.setId("wl-" + UUID.randomUUID().toString());
+        if (log.getId() == null || log.getId().isBlank()) {
+            log.setId("wl-" + UUID.randomUUID());
         }
         return workoutLogRepository.save(log);
     }

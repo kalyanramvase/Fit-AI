@@ -5,20 +5,23 @@ import com.fitai.backend.dto.StrengthMetrics;
 import com.fitai.backend.dto.TrainingHeatmap;
 import com.fitai.backend.model.ProgressSnapshot;
 import com.fitai.backend.service.ProgressService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Map;
 
-@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/progress")
 public class ProgressController {
 
-    @Autowired
-    private ProgressService progressService;
+    private final ProgressService progressService;
+
+    public ProgressController(ProgressService progressService) {
+        this.progressService = progressService;
+    }
 
     @GetMapping("/strength")
     public ResponseEntity<StrengthMetrics> getStrengthMetrics() {
