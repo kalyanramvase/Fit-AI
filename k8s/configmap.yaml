@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fitai-config
+  namespace: fitai-production
+data:
+  MYSQL_DATABASE: "fitnessdb"
+  MYSQL_HOST: "mysql-service"
+  SPRING_DATASOURCE_URL: "jdbc:mysql://mysql-service:3306/fitnessdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true"
