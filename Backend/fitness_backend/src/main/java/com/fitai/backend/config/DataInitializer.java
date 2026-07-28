@@ -15,7 +15,7 @@ import com.fitai.backend.repository.WorkoutProgramRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-import java.security.SecureRandom;
+import java.util.concurrent.ThreadLocalRandom;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -25,7 +25,11 @@ import java.util.List;
 public class DataInitializer implements CommandLineRunner {
 
     private static final String DEFAULT_USER_PASSWORD = "demoPassword123!";
-    private final SecureRandom random = new SecureRandom();
+    private static final String DEMO_EMAIL = "demo@fitness.com";
+    private static final String DEMO_NAME = "Demo User";
+    private static final String DEMO_USER_ID = "user-001";
+    private static final String DEMO_MEMBER_SINCE = "2026-01-15";
+    private static final String DEMO_UNITS = "metric";
 
     private final UserRepository userRepository;
     private final UserProfileRepository userProfileRepository;
@@ -55,16 +59,16 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     private void seedUserAndProfile() {
-        if (userRepository.findById("demo@fitness.com").isEmpty()) {
-            User user = new User("demo@fitness.com", "Demo User", DEFAULT_USER_PASSWORD);
+        if (userRepository.findById(DEMO_EMAIL).isEmpty()) {
+            User user = new User(DEMO_EMAIL, DEMO_NAME, DEFAULT_USER_PASSWORD);
             userRepository.save(user);
         }
 
-        if (userProfileRepository.findById("user-001").isEmpty()) {
+        if (userProfileRepository.findById(DEMO_USER_ID).isEmpty()) {
             UserProfile up = new UserProfile();
-            up.setId("user-001");
-            up.setName("Demo User");
-            up.setEmail("demo@fitness.com");
+            up.setId(DEMO_USER_ID);
+            up.setName(DEMO_NAME);
+            up.setEmail(DEMO_EMAIL);
             up.setAvatar("D");
             up.setAge(25);
             up.setGender("male");
@@ -80,8 +84,8 @@ public class DataInitializer implements CommandLineRunner {
             up.setInjuries(new ArrayList<>(List.of(inj)));
             
             up.setFitnessLevel(65);
-            up.setMemberSince("2026-01-15");
-            up.setUnits("metric");
+            up.setMemberSince(DEMO_MEMBER_SINCE);
+            up.setUnits(DEMO_UNITS);
             up.setOnboarded(true);
             up.setCompetitionMode(false);
             up.setDailyWaterTarget(3000);
@@ -160,21 +164,21 @@ public class DataInitializer implements CommandLineRunner {
                 LocalDate date = now.minusDays(i);
                 DailyLog log = new DailyLog();
                 log.setId("log-" + (30 - i));
-                log.setUserId("user-001");
+                log.setUserId(DEMO_USER_ID);
                 log.setDate(date.format(formatter));
                 log.setWeight(72.0 - (30 - i) * 0.05);
-                log.setSleepHours(6.5 + random.nextDouble() * 2);
+                log.setSleepHours(6.5 + ThreadLocalRandom.current().nextDouble() * 2);
                 log.setSleepQuality(sleepQualities[i % sleepQualities.length]);
-                log.setHeartRate(65 + random.nextInt(15));
-                log.setHrv(55 + random.nextInt(20));
+                log.setHeartRate(65 + ThreadLocalRandom.current().nextInt(15));
+                log.setHrv(55 + ThreadLocalRandom.current().nextInt(20));
                 log.setBloodPressure("120/80");
                 log.setMood(moods[i % moods.length]);
                 log.setNotes("Self-seeded historical day log.");
-                log.setWaterGlasses(5 + random.nextInt(6));
-                log.setWorkoutCompleted(random.nextBoolean());
-                log.setMealsLogged(2 + random.nextInt(3));
-                log.setCaloriesConsumed(1800 + random.nextInt(600));
-                log.setStepsCount(5000 + random.nextInt(7000));
+                log.setWaterGlasses(5 + ThreadLocalRandom.current().nextInt(6));
+                log.setWorkoutCompleted(ThreadLocalRandom.current().nextBoolean());
+                log.setMealsLogged(2 + ThreadLocalRandom.current().nextInt(3));
+                log.setCaloriesConsumed(1800 + ThreadLocalRandom.current().nextInt(600));
+                log.setStepsCount(5000 + ThreadLocalRandom.current().nextInt(7000));
 
                 dailyLogRepository.save(log);
             }

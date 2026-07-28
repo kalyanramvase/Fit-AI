@@ -17,6 +17,11 @@ public class DietService {
         this.mealRepository = mealRepository;
     }
 
+    private static final String KEY_TOTAL_CALORIES = "totalCalories";
+    private static final String KEY_PROTEIN = "protein";
+    private static final String KEY_CARBS = "carbs";
+    private static final String KEY_FAT = "fat";
+
     public Map<String, Object> calculateDailyMacros() {
         List<Meal> meals = mealRepository.findAll();
         int totalCalories = 0;
@@ -39,10 +44,10 @@ public class DietService {
         }
 
         Map<String, Object> macros = new HashMap<>();
-        macros.put("totalCalories", totalCalories);
-        macros.put("protein", protein);
-        macros.put("carbs", carbs);
-        macros.put("fat", fat);
+        macros.put(KEY_TOTAL_CALORIES, totalCalories);
+        macros.put(KEY_PROTEIN, protein);
+        macros.put(KEY_CARBS, carbs);
+        macros.put(KEY_FAT, fat);
 
         return macros;
     }

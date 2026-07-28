@@ -16,6 +16,9 @@ public class AuthService {
 
     private static final String DEFAULT_USER_ID = "user-001";
     private static final String DEFAULT_PASSWORD = "demoPassword123!";
+    private static final String DEMO_USER_NAME = "Demo User";
+    private static final String DEFAULT_MEMBER_SINCE = "2026-01-15";
+    private static final String DEFAULT_UNITS = "metric";
 
     private final UserRepository userRepository;
     private final UserProfileRepository userProfileRepository;
@@ -29,7 +32,7 @@ public class AuthService {
         Optional<User> existingUser = userRepository.findById(email);
         User user;
         if (existingUser.isEmpty()) {
-            user = new User(email, "Demo User", password != null ? password : DEFAULT_PASSWORD);
+            user = new User(email, DEMO_USER_NAME, password != null ? password : DEFAULT_PASSWORD);
             userRepository.save(user);
 
             // Create default profile if not exists
@@ -49,8 +52,8 @@ public class AuthService {
                 up.setSportIcon("directions_run");
                 up.setGoals(new ArrayList<>(List.of("Muscle Gain", "General Fitness")));
                 up.setFitnessLevel(60);
-                up.setMemberSince("2026-01-15");
-                up.setUnits("metric");
+                up.setMemberSince(DEFAULT_MEMBER_SINCE);
+                up.setUnits(DEFAULT_UNITS);
                 up.setOnboarded(true);
                 up.setCompetitionMode(false);
                 up.setDailyWaterTarget(3000);

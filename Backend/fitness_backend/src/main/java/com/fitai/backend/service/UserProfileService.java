@@ -4,12 +4,18 @@ import com.fitai.backend.model.UserProfile;
 import com.fitai.backend.repository.UserProfileRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Optional;
 
 @Service
 public class UserProfileService {
 
     private static final String DEFAULT_USER_ID = "user-001";
+    private static final String DEFAULT_NAME = "Demo User";
+    private static final String DEFAULT_EMAIL = "demo@fitness.com";
+    private static final String DEFAULT_MEMBER_SINCE = "2026-01-15";
+    private static final String DEFAULT_UNITS = "metric";
+
     private final UserProfileRepository userProfileRepository;
 
     public UserProfileService(UserProfileRepository userProfileRepository) {
@@ -40,6 +46,9 @@ public class UserProfileService {
         existing.setGoals(updatedProfile.getGoals() != null ? updatedProfile.getGoals() : existing.getGoals());
         
         if (updatedProfile.getInjuries() != null) {
+            if (existing.getInjuries() == null) {
+                existing.setInjuries(new ArrayList<>());
+            }
             existing.getInjuries().clear();
             existing.getInjuries().addAll(updatedProfile.getInjuries());
         }
@@ -57,8 +66,8 @@ public class UserProfileService {
     private UserProfile createFallbackProfile() {
         UserProfile up = new UserProfile();
         up.setId(DEFAULT_USER_ID);
-        up.setName("Demo User");
-        up.setEmail("demo@fitness.com");
+        up.setName(DEFAULT_NAME);
+        up.setEmail(DEFAULT_EMAIL);
         up.setAvatar("D");
         up.setAge(25);
         up.setGender("male");
@@ -68,8 +77,8 @@ public class UserProfileService {
         up.setSport("Gym / Bodybuilding");
         up.setSportIcon("fitness_center");
         up.setFitnessLevel(60);
-        up.setMemberSince("2026-01-15");
-        up.setUnits("metric");
+        up.setMemberSince(DEFAULT_MEMBER_SINCE);
+        up.setUnits(DEFAULT_UNITS);
         up.setOnboarded(false);
         up.setCompetitionMode(false);
         up.setDailyWaterTarget(3000);

@@ -20,10 +20,13 @@ public class AuthController {
         this.authService = authService;
     }
 
+    private static final String KEY_EMAIL = "email";
+    private static final String KEY_PASSWORD = "password";
+
     @PostMapping("/login")
-    public ResponseEntity<Object> login(@RequestBody Map<String, String> request) {
-        String email = request.get("email");
-        String password = request.get("password");
+    public ResponseEntity<?> login(@RequestBody Map<String, String> request) {
+        String email = request.get(KEY_EMAIL);
+        String password = request.get(KEY_PASSWORD);
 
         if (email == null || email.isBlank()) {
             return ResponseEntity.badRequest().body(Map.of("message", "Email is required"));
